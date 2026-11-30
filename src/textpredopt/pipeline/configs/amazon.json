@@ -1,0 +1,181 @@
+{
+  "task_version": 1,
+  "methods": {
+    "notext": "structured_only",
+    "tfidf": "tfidf",
+    "granite": "embedding",
+    "embgemma": "embedding",
+    "pred": "extraction",
+    "dec": "extraction",
+    "direct": "direct"
+  },
+  "predictor_families": [
+    "linear",
+    "boosted"
+  ],
+  "notext": {
+    "extractor": "structured_only",
+    "extractor_id": "structured_only",
+    "schema_version": "amazon_reviews_v1",
+    "model_classification": "structured_reference",
+    "candidate_budget": 6,
+    "candidate_axis": "predictor_l2_only"
+  },
+  "tfidf": {
+    "extractor": "tfidf",
+    "extractor_id": "tfidf_group1_amazon_v1",
+    "schema_version": "amazon_reviews_v1",
+    "max_features": 1000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "selection_profile": "group1_fair_grid_v1",
+    "fair_grid": true,
+    "candidate_budget": 6,
+    "candidate_axis": "predictor_l2_only",
+    "model_classification": "conventional_sparse_text_encoder"
+  },
+  "predictor": {
+    "predictor": "quantile_linear_auto",
+    "predictor_id": "group1_quantile_linear_amazon_v2",
+    "model_family": "numpy_quantile_linear_v1",
+    "model_classification": "conventional_linear_predictor",
+    "output_task": "amazon_assortment",
+    "output_policy": {
+      "policy_id": "shared_target_domain_v1",
+      "target_contract": "nonnegative_demand"
+    },
+    "backend": "numpy",
+    "log_target": true,
+    "output_cap": "train_max",
+    "signed_target": false,
+    "interactions": false,
+    "quantiles": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "learning_rate": 0.05,
+    "epochs": 400,
+    "l2_penalty": 0.0005,
+    "candidate_budget": 6,
+    "candidate_axis": "l2_penalty_only",
+    "candidate_grid": {
+      "l2_penalty": [
+        5e-06,
+        5e-05,
+        0.0005,
+        0.005,
+        0.05,
+        0.5
+      ],
+      "log_target": [
+        true
+      ],
+      "signed_target": [
+        false
+      ],
+      "candidate_ids": [
+        "quantile_l2_5e-6_log_true",
+        "quantile_l2_5e-5_log_true",
+        "quantile_l2_5e-4_log_true",
+        "quantile_l2_5e-3_log_true",
+        "quantile_l2_5e-2_log_true",
+        "quantile_l2_5e-1_log_true"
+      ],
+      "candidate_signatures": [
+        {
+          "candidate_id": "quantile_l2_5e-6_log_true",
+          "l2_penalty": 5e-06,
+          "log_target": true,
+          "signed_target": false
+        },
+        {
+          "candidate_id": "quantile_l2_5e-5_log_true",
+          "l2_penalty": 5e-05,
+          "log_target": true,
+          "signed_target": false
+        },
+        {
+          "candidate_id": "quantile_l2_5e-4_log_true",
+          "l2_penalty": 0.0005,
+          "log_target": true,
+          "signed_target": false
+        },
+        {
+          "candidate_id": "quantile_l2_5e-3_log_true",
+          "l2_penalty": 0.005,
+          "log_target": true,
+          "signed_target": false
+        },
+        {
+          "candidate_id": "quantile_l2_5e-2_log_true",
+          "l2_penalty": 0.05,
+          "log_target": true,
+          "signed_target": false
+        },
+        {
+          "candidate_id": "quantile_l2_5e-1_log_true",
+          "l2_penalty": 0.5,
+          "log_target": true,
+          "signed_target": false
+        }
+      ]
+    },
+    "selection": {
+      "enabled": true,
+      "criterion": "predictive",
+      "refit_on_train_val": false
+    },
+    "schema_version": "amazon_reviews_v1"
+  },
+  "linear_predictor": {
+    "context_fields": [
+      "quarter_of_year",
+      "horizon_quarters",
+      "demand_scale",
+      "num_text_docs"
+    ]
+  },
+  "boosted_predictor": {
+    "predictor_id": "quantile_linear_amazon_feature_policy_v2",
+    "output_cap": null,
+    "feature_policy_id": "task_eligible_feature_policy_v2",
+    "feature_policy_version": "v2",
+    "feature_policy_task": "amazon_assortment",
+    "refit_on_train_val": false,
+    "feature_policy_target_field": "realized_demand"
+  },
+  "boosted_notext_predictor": {
+    "predictor_id": "icml_r3_predictor_check_v2_amazon_capped_e400_v1",
+    "output_cap": "train_max"
+  },
+  "optimizer": {
+    "optimizer": "mnl_assortment",
+    "optimizer_id": "mnl_assortment",
+    "coupling_key": "coupling_key"
+  },
+  "selection": {
+    "enabled": true,
+    "criterion": "predictive",
+    "refit_on_train_val": false,
+    "selection_splits": [
+      "train",
+      "val"
+    ],
+    "search_space": {
+      "l2_penalty": [
+        5e-06,
+        5e-05,
+        0.0005,
+        0.005,
+        0.05,
+        0.5
+      ],
+      "log_target": [
+        true
+      ]
+    }
+  }
+}

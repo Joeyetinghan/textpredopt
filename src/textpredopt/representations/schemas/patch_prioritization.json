@@ -1,0 +1,94 @@
+{
+  "fields": [
+    {
+      "name": "product_class",
+      "type": "categorical",
+      "levels": [
+        "none",
+        "network_or_security_appliance",
+        "operating_system",
+        "browser_or_desktop_app",
+        "enterprise_server_software",
+        "web_cms_or_plugin",
+        "library_or_developer_tool",
+        "embedded_iot_or_industrial"
+      ],
+      "definition": "Classify the vulnerable component itself, leaving aside any host or platform that is only mentioned in passing, and choose the first level that fits: network_or_security_appliance for routers, firewalls, VPN gateways, switches, access points and load balancers; operating_system for kernels and operating-system components such as Windows, Linux, macOS, iOS and Android; browser_or_desktop_app for web browsers, office, document, media and other end-user applications; enterprise_server_software for mail, database, virtualization, identity, backup, file-transfer and other products explicitly described as server software; web_cms_or_plugin for WordPress and other content-management systems, their plugins and other web applications; library_or_developer_tool for code libraries, frameworks, build tools and developer tooling; embedded_iot_or_industrial for cameras, printers, chips, other device firmware and industrial controllers; and none when no level fits or the product cannot be identified."
+    },
+    {
+      "name": "listed_vendor_named",
+      "type": "boolean",
+      "definition": "True only when the description explicitly names Microsoft, Apple, Google, Cisco, Adobe, Oracle, VMware, Citrix, Fortinet, Ivanti, Palo Alto Networks, SAP, Atlassian, Apache or Juniper as the vendor or project responsible for the vulnerable product, not counting names that appear only in hosting environments, traces, references or unrelated products, and false otherwise, without inferring ownership, popularity or exploitation history."
+    },
+    {
+      "name": "security_gateway_or_remote_access",
+      "type": "boolean",
+      "definition": "True when the vulnerable product is described as a firewall, VPN, security gateway, proxy gateway, load balancer or remote-access service, without assuming that it is exposed to the internet, and false otherwise."
+    },
+    {
+      "name": "exploitation_reported",
+      "type": "boolean",
+      "definition": "True only when the description itself says this vulnerability has been used in real attacks or exploited in the wild, including vendor wording such as 'may have been actively exploited', and false for hypothetical attacks, demonstrations and proofs of concept."
+    },
+    {
+      "name": "public_exploit_stated",
+      "type": "boolean",
+      "definition": "True when the description says an exploit, exploit code or proof of concept has been publicly released or disclosed, such as 'the exploit has been disclosed to the public and may be used', and false when only the vulnerability itself is disclosed."
+    },
+    {
+      "name": "code_execution_impact",
+      "type": "boolean",
+      "definition": "True when the description states that an attacker can execute arbitrary code, programs or operating-system commands, including command injection and a title that says 'Remote Code Execution Vulnerability', and false for script that runs in a browser (cross-site scripting), for SQL statements, and for memory corruption with no stated code execution."
+    },
+    {
+      "name": "privilege_or_isolation_escape",
+      "type": "boolean",
+      "definition": "True when the description states that exploitation gives the attacker higher privileges than they started with, including a title that says 'Elevation of Privilege Vulnerability', or lets them escape a sandbox, container or virtual machine, and false otherwise."
+    },
+    {
+      "name": "authentication_or_security_bypass",
+      "type": "boolean",
+      "definition": "True when the description states that exploitation bypasses login or authentication, bypasses a security feature such as secure boot or signature checking, impersonates another user, takes over an account or creates an unauthorized account, and false for a missing permission check on a single ordinary function."
+    },
+    {
+      "name": "credential_disclosure",
+      "type": "boolean",
+      "definition": "True when the description states that exploitation exposes passwords, password hashes, session tokens, keys or other credentials, and false when credentials are only something the attacker must already have."
+    },
+    {
+      "name": "arbitrary_file_access",
+      "type": "boolean",
+      "definition": "True when the description explicitly states that exploitation lets an attacker read, upload, create or overwrite arbitrary files or files outside an intended directory, and false for a weakness name such as path traversal with no stated file operation and for ordinary changes to application data."
+    },
+    {
+      "name": "denial_of_service_only",
+      "type": "boolean",
+      "definition": "True when the only stated consequence is a crash, hang, panic, resource exhaustion or denial of service, and false when the description also states code execution, an exploitable crash, privilege gain, information disclosure or unauthorized changes, or states no consequence at all."
+    },
+    {
+      "name": "unauthenticated_access",
+      "type": "signed_score",
+      "definition": "Score 1 when the description says the attacker needs no login (unauthenticated, without authentication, authentication is not required), -0.5 when it says the attacker needs an ordinary or low-privileged login or account (authenticated, with subscriber-level access, low privileged), -1 when it says the attacker needs administrator or other high privileges, and 0 when none of these is stated."
+    },
+    {
+      "name": "management_or_login_interface",
+      "type": "boolean",
+      "definition": "True when the description names the vulnerable entry point as a web management interface, an administration console or panel, a login page or login function, or a VPN portal, and false otherwise."
+    },
+    {
+      "name": "extra_precondition_stated",
+      "type": "boolean",
+      "definition": "True when the description states a requirement beyond the attack itself, namely previously stolen credentials or tokens, an already compromised system, a second vulnerability, a non-default setting or optional feature being enabled, a man-in-the-middle position on the network, or physical access, and false for ordinary login requirements, affected version lists, crafted inputs and a victim opening a file or link."
+    },
+    {
+      "name": "source_fix_note_style",
+      "type": "boolean",
+      "definition": "True when the description is written as a source-code fix note, such as one that begins 'In the Linux kernel, the following vulnerability has been resolved' or one made mostly of a commit message, function names and a kernel trace, and false otherwise."
+    },
+    {
+      "name": "confidence",
+      "type": "confidence",
+      "definition": "Use 1 when both the vulnerable product and the security consequence are clearly stated, 0.5 when only one of them is clearly stated, and 0 when neither is."
+    }
+  ]
+}

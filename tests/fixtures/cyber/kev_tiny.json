@@ -1,0 +1,16 @@
+{
+  "title": "CISA Catalog of Known Exploited Vulnerabilities",
+  "catalogVersion": "2021.12.31",
+  "dateReleased": "2021-12-31T00:00:00.000Z",
+  "count": 8,
+  "vulnerabilities": [
+    {"cveID":"CVE-0000-20219001","vendorProject":"Alpha","product":"Gateway","vulnerabilityName":"Alpha Gateway Remote Code Execution","dateAdded":"2021-03-15","shortDescription":"Alpha Gateway contains a remote code execution vulnerability.","requiredAction":"Apply updates.","dueDate":"2021-04-05","cwes":["CWE-78"]},
+    {"cveID":"CVE-0000-20219003","vendorProject":"Gamma","product":"Portal","vulnerabilityName":"Gamma Portal Authentication Bypass","dateAdded":"2021-04-10","shortDescription":"Gamma Portal contains an authentication bypass vulnerability.","requiredAction":"Apply updates.","dueDate":"2021-05-01","cwes":["CWE-287"]},
+    {"cveID":"CVE-0000-20219005","vendorProject":"Epsilon","product":"Service","vulnerabilityName":"Epsilon Privilege Escalation","dateAdded":"2021-03-20","shortDescription":"Epsilon Service contains a privilege escalation vulnerability.","requiredAction":"Apply updates.","dueDate":"2021-04-10","cwes":["CWE-269"]},
+    {"cveID":"CVE-0000-20219007","vendorProject":"Eta","product":"Store","vulnerabilityName":"Eta SQL Injection","dateAdded":"2021-05-01","shortDescription":"Eta Store contains a SQL injection vulnerability.","requiredAction":"Apply updates.","dueDate":"2021-05-22","cwes":["CWE-89"]},
+    {"cveID":"CVE-0000-20219013","vendorProject":"Nu","product":"VPN","vulnerabilityName":"Nu VPN Command Injection","dateAdded":"2021-04-20","shortDescription":"Nu VPN contains a remote command injection vulnerability.","requiredAction":"Apply updates.","dueDate":"2021-05-11","cwes":["CWE-77"]},
+    {"cveID":"CVE-0000-20219016","vendorProject":"Pi","product":"Mail Gateway","vulnerabilityName":"Pi Mail Gateway Remote Code Execution","dateAdded":"2021-03-01","shortDescription":"Pi Mail Gateway contains a remote code execution vulnerability.","requiredAction":"Apply updates.","dueDate":"2021-03-22","cwes":["CWE-94"]},
+    {"cveID":"CVE-0000-20219019","vendorProject":"Tau","product":"Controller","vulnerabilityName":"Tau Controller Path Traversal","dateAdded":"2021-06-01","shortDescription":"Tau Controller contains a path traversal vulnerability.","requiredAction":"Apply updates.","dueDate":"2021-06-22","cwes":["CWE-22"]},
+    {"cveID":"CVE-0000-20219022","vendorProject":"Chi","product":"Router","vulnerabilityName":"Chi Router Command Injection","dateAdded":"2021-04-15","shortDescription":"Chi Router contains a command injection vulnerability.","requiredAction":"Apply updates.","dueDate":"2021-05-06","cwes":["CWE-78"]}
+  ]
+}

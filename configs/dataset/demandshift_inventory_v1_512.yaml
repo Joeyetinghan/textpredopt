@@ -1,0 +1,16 @@
+{
+  "provider": "synthetic_latent",
+  "dataset_id": "demandshift_inventory_v1_512",
+  "seed": 7,
+  "split_sizes": {
+    "train": 512,
+    "val": 128,
+    "test_id": 128,
+    "test_ood_style": 128,
+    "test_ood_regime": 128
+  },
+  "categories": ["cat_1", "cat_2", "cat_3", "cat_4"],
+  "num_skus_per_category": 2,
+  "season_week": 12,
+  "region": "metro"
+}

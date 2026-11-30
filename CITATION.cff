@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the TextPredOpt paper if you use this benchmark."
+title: "TextPredOpt"
+type: software
+version: 0.1.0
+license: MIT
+authors:
+  - family-names: Ye
+    given-names: Tinghan
+preferred-citation:
+  type: unpublished
+  title: "TextPredOpt: A Testbed for LLM Predict-then-Optimize with Textual Information"
+  authors:
+    - family-names: Ye
+      given-names: Tinghan
+    - family-names: Van Hentenryck
+      given-names: Pascal
+  year: 2026
+  month: 11

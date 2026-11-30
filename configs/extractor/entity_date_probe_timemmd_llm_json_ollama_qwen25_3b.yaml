@@ -1,0 +1,21 @@
+{
+  "extractor": "entity_date_probe",
+  "extractor_id": "entity_date_probe_timemmd_llm_json_ollama_qwen25_3b",
+  "schema_version": "timemmd_energy_v1",
+  "entity_fields": [
+    {"label": "Series", "field": "structured_covariates.skus[].sku_id"}
+  ],
+  "anchor_field": "structured_covariates.context.anchor_date",
+  "anchor_label": "Week ending",
+  "prompt_version": "v1",
+  "wrapped_extractor": {
+    "extractor": "timemmd_llm_json",
+    "extractor_id": "timemmd_llm_json_ollama_qwen25_3b_probed_internal",
+    "schema_version": "timemmd_energy_v1",
+    "provider": "ollama",
+    "model": "qwen2.5:3b",
+    "temperature": 0.0,
+    "prompt_version": "v1",
+    "timeout_seconds": 300
+  }
+}

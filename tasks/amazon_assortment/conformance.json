@@ -1,0 +1,102 @@
+{
+  "schema_version": "textpredopt_conformance_v1",
+  "temporal": true,
+  "decision_maker": {
+    "justification": "A retail category manager decides, for each product family and target quarter, which of the family's eligible items to display when shelf or website slots are limited to K listings. A customer who sees the displayed set either buys one item or leaves, with probabilities given by a multinomial-logit choice model over the items' attraction weights and an outside option. The manager chooses the assortment that maximizes expected margin under this choice model, subject to the cardinality cap and to offering only items on the family's eligible candidate list. The margin rate, the cardinality rule, and every other registered parameter value are modelling choices declared in the task datasheet.",
+    "citation": "Hou, Li, He, Yan, Chen and McAuley, Bridging Language and Items for Retrieval and Recommendation, arXiv:2403.03952, 2024, for the Amazon Reviews 2023 source; Rusmevichientong, Shen and Shmoys, Dynamic assortment optimization with a multinomial logit choice model and capacity constraint, Operations Research 58(6):1666-1680, 2010, for the cardinality-constrained MNL assortment decision."
+  },
+  "evaluation_mass": {
+    "kind": "rolling_origins",
+    "minimum_decision_events_per_origin": 26,
+    "decision_event_key": "optimization_metadata.coupling_key"
+  },
+  "non_degenerate_decision": {
+    "evaluation_seeds": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
+    "split": "test_id",
+    "oracle_scenario_count": null,
+    "trivial_policies": [
+      "top_k_revenue",
+      "top_k_popularity",
+      "random_k"
+    ]
+  },
+  "evaluation": {
+    "multiseed_report": "artifacts/amazon_assortment_rolling/multiseed_report.json",
+    "evaluated_arm": "amazon_llm_json_ollama_qwen25_3b",
+    "split": "test_id",
+    "trivial_policies": [
+      "top_k_revenue",
+      "top_k_popularity",
+      "random_k"
+    ],
+    "source_baselines": []
+  },
+  "feature_provenance": {
+    "evaluated_extractor": "configs/extractor/amazon_llm_json_ollama_qwen25_3b.yaml",
+    "interactions": true,
+    "paper_linear_context_fields": ["quarter_of_year", "horizon_quarters", "demand_scale", "num_text_docs"],
+    "features": [
+      {"feature": "context.demand_scale", "timing": "as_of_anchor"},
+      {"feature": "context.horizon_quarters", "timing": "as_of_anchor"},
+      {"prefix": "context.label_type=", "timing": "as_of_anchor"},
+      {"feature": "context.quarter_of_year", "timing": "as_of_anchor"},
+      {"prefix": "context.target_quarter=", "timing": "as_of_anchor"},
+      {"prefix": "context.task_type=", "timing": "as_of_anchor"},
+      {
+        "feature": "context.num_text_docs",
+        "timing": "as_of_declared_window",
+        "source": "Amazon Reviews 2023 prior-quarter review count, after the document caps",
+        "declaration": "The builder counts retained prior-quarter reviews from the 2023 crawl after applying its document caps. The crawl cannot verify the number of reviews visible at the anchor."
+      },
+      {"prefix": "sku.sku_id=", "timing": "as_of_anchor"},
+      {"feature": "sku.history_prior_quarter_mean_helpful_votes", "timing": "as_of_snapshot"},
+      {
+        "prefix": "sku.history_",
+        "timing": "as_of_declared_window",
+        "source": "Amazon Reviews 2023 verified-purchase reviews timestamped before the anchor",
+        "declaration": "This declaration covers the history covariates other than mean helpful votes, which have a separate snapshot timing rule. The lagged counts, rating aggregates, and listing age use reviews timestamped before the anchor. The 2023 crawl contains the reviews that survived to the snapshot and their ratings as captured then. The crawl provides no deletion or edit history for recovering anchor-time values."
+      },
+      {
+        "prefix": "extract::",
+        "timing": "as_of_declared_window",
+        "source": "Amazon Reviews 2023 customer review text from the quarter before the anchor",
+        "declaration": "The builder selects reviews timestamped in the quarter before the anchor. It uses the title and body from the 2023 crawl. The review timestamp does not establish when that version of the text became available."
+      }
+    ]
+  },
+  "split_integrity": {
+    "ordered_splits": ["train", "val", "test_id"],
+    "anchor_date_feature": "structured_covariates.context.anchor_date"
+  },
+  "oracle_ceiling": {
+    "evaluation_seeds": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
+    "split": "test_id",
+    "feasibility_tolerance": 1e-6,
+    "objective_tolerance": 1e-6,
+    "negative_regret_diagnostic_arms": [
+      "structured_only",
+      "amazon_llm_json_ollama_qwen25_3b",
+      "shuffled_amazon_llm_json_ollama_qwen25_3b",
+      "entity_date_probe_amazon_llm_json_ollama_qwen25_3b"
+    ]
+  },
+  "effective_text_sample_size": {
+    "split": "train",
+    "tuned_regularization_path": {
+      "parameter": "l2_penalty",
+      "values": [5e-5, 5e-4, 5e-3]
+    }
+  },
+  "seed_independence": {
+    "split": "test_id",
+    "minimum_distinct_instance_fraction": 1.0
+  },
+  "pretraining_leakage": {
+    "probe_arm": "entity_date_probe_amazon_llm_json_ollama_qwen25_3b",
+    "reference_arm": "structured_only",
+    "corpus_period": "2018-01-01/2020-06-30",
+    "extractor_cutoffs": {
+      "qwen2.5:3b": "2023-12"
+    }
+  }
+}

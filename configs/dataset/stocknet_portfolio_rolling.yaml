@@ -1,0 +1,18 @@
+{
+  "provider": "materialized_instances",
+  "dataset_id": "stocknet_portfolio_rolling",
+  "instances_dir": "${TEXTPREDOPT_DATA}/stocknet/stocknet_portfolio_rolling/s{seed}/instances",
+  "source_manifest": "${TEXTPREDOPT_DATA}/stocknet/stocknet_portfolio_rolling/s{seed}/manifest.json",
+  "split_semantics": {
+    "train": "train",
+    "val": "validation",
+    "test_id": "test_future",
+    "test_ood_style": "test_future",
+    "test_ood_regime": "test_future"
+  },
+  "label_type": "next_day_excess_return",
+  "portfolio_formulation": "continuous_mean_variance",
+  "rolling_origins": 10,
+  "rolling_seed_start": 13,
+  "selection_strategy": "rolling_origins"
+}

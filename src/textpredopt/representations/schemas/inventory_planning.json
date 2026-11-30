@@ -1,0 +1,76 @@
+{
+  "fields": [
+    {
+      "name": "level_reading_present",
+      "type": "boolean",
+      "definition": "True if the brief contains a reading headed 'Demand desk reading', 'Trading level note' or 'Commercial level brief', and false otherwise."
+    },
+    {
+      "name": "overall_demand_level",
+      "type": "signed_score",
+      "definition": "Using only the reading headed 'Demand desk reading', 'Trading level note' or 'Commercial level brief', score the overall take or tally as 1 for two bands above neutral, an ambitious plan that turned out conservative, few periods producing a larger tally, or reaching the top of the recent corridor; 0.5 for one band above neutral, better though hardly the strongest on record, or a gentle improvement; -0.5 for one band under neutral, not the strongest week, leaning down without a rout, or giving back a little ground; -1 for two bands under neutral, distinctly poor, a cautious plan that proved far too ambitious, or few periods clearing a lower tally; and 0 for essentially unchanged, within about one point of the ordinary band, neither side of the baseline argument winning, or no such statement."
+    },
+    {
+      "name": "home_goods_deviation",
+      "type": "signed_score",
+      "definition": "Using only the reading headed 'Demand desk reading', 'Trading level note' or 'Commercial level brief', score the home-goods section as positive when it finished above its marker, its marker proved conservative, a surplus remained, it was stronger or firmer than the rest, or it sat in the upper part of, just over, or beyond the top edge of its corridor, and as negative for the matching below, optimistic, shortfall, weaker, softer, lower-part, just-under or bottom-edge wording, with magnitude 0.33 for small (three to fourteen points, slightly, a small surplus or shortfall, a little stronger or weaker than its neighbours, the upper or lower part of its corridor), 0.67 for medium (fifteen to thirty points, moderately, a meaningful surplus or shortfall, the firmer or softer side of the basket, just over or just under its corridor), 1 for large (thirty-five to fifty points, much too conservative or optimistic, a pronounced surplus or shortfall, among the strongest or weakest parts of the basket, clearing the top edge or missing the bottom edge of its corridor), and 0 when it finished within two points of its marker, needed no material revision, rounding erased the deviation, it stayed inside its corridor, it differed little from its neighbours, or it is not mentioned."
+    },
+    {
+      "name": "snack_deviation",
+      "type": "signed_score",
+      "definition": "Using only the reading headed 'Demand desk reading', 'Trading level note' or 'Commercial level brief', score the snack shelf as positive when it finished above its marker, its marker proved conservative, a surplus remained, it was stronger or firmer than the rest, or it sat in the upper part of, just over, or beyond the top edge of its corridor, and as negative for the matching below, optimistic, shortfall, weaker, softer, lower-part, just-under or bottom-edge wording, with magnitude 0.33 for small (three to fourteen points, slightly, a small surplus or shortfall, a little stronger or weaker than its neighbours, the upper or lower part of its corridor), 0.67 for medium (fifteen to thirty points, moderately, a meaningful surplus or shortfall, the firmer or softer side of the basket, just over or just under its corridor), 1 for large (thirty-five to fifty points, much too conservative or optimistic, a pronounced surplus or shortfall, among the strongest or weakest parts of the basket, clearing the top edge or missing the bottom edge of its corridor), and 0 when it finished within two points of its marker, needed no material revision, rounding erased the deviation, it stayed inside its corridor, it differed little from its neighbours, or it is not mentioned."
+    },
+    {
+      "name": "drinks_deviation",
+      "type": "signed_score",
+      "definition": "Using only the reading headed 'Demand desk reading', 'Trading level note' or 'Commercial level brief', score the drinks aisle as positive when it finished above its marker, its marker proved conservative, a surplus remained, it was stronger or firmer than the rest, or it sat in the upper part of, just over, or beyond the top edge of its corridor, and as negative for the matching below, optimistic, shortfall, weaker, softer, lower-part, just-under or bottom-edge wording, with magnitude 0.33 for small (three to fourteen points, slightly, a small surplus or shortfall, a little stronger or weaker than its neighbours, the upper or lower part of its corridor), 0.67 for medium (fifteen to thirty points, moderately, a meaningful surplus or shortfall, the firmer or softer side of the basket, just over or just under its corridor), 1 for large (thirty-five to fifty points, much too conservative or optimistic, a pronounced surplus or shortfall, among the strongest or weakest parts of the basket, clearing the top edge or missing the bottom edge of its corridor), and 0 when it finished within two points of its marker, needed no material revision, rounding erased the deviation, it stayed inside its corridor, it differed little from its neighbours, or it is not mentioned."
+    },
+    {
+      "name": "care_deviation",
+      "type": "signed_score",
+      "definition": "Using only the reading headed 'Demand desk reading', 'Trading level note' or 'Commercial level brief', score the care range as positive when it finished above its marker, its marker proved conservative, a surplus remained, it was stronger or firmer than the rest, or it sat in the upper part of, just over, or beyond the top edge of its corridor, and as negative for the matching below, optimistic, shortfall, weaker, softer, lower-part, just-under or bottom-edge wording, with magnitude 0.33 for small (three to fourteen points, slightly, a small surplus or shortfall, a little stronger or weaker than its neighbours, the upper or lower part of its corridor), 0.67 for medium (fifteen to thirty points, moderately, a meaningful surplus or shortfall, the firmer or softer side of the basket, just over or just under its corridor), 1 for large (thirty-five to fifty points, much too conservative or optimistic, a pronounced surplus or shortfall, among the strongest or weakest parts of the basket, clearing the top edge or missing the bottom edge of its corridor), and 0 when it finished within two points of its marker, needed no material revision, rounding erased the deviation, it stayed inside its corridor, it differed little from its neighbours, or it is not mentioned."
+    },
+    {
+      "name": "within_period_direction",
+      "type": "signed_score",
+      "definition": "Using only the reading headed 'Demand desk reading', 'Trading level note' or 'Commercial level brief', score 1 when readings rose through the period (later readings gained altitude, each look added to the early mark), -1 when they fell (later readings lost altitude, each look shaved from the early mark, closing checks weaker than the opening ones, the path pointed downward), and 0 when they stayed level (first and final sessions separated by very little, no durable direction, a nearly horizontal path, the closing mark resembled the early mark) or no direction is stated."
+    },
+    {
+      "name": "demand_driver",
+      "type": "categorical",
+      "levels": [
+        "none",
+        "competitor_launch",
+        "supply_interruption",
+        "holiday_or_celebration",
+        "weather"
+      ],
+      "definition": "Using only the reading headed 'Demand desk reading', 'Trading level note' or 'Commercial level brief', name the cause that reading gives for the period's trading or basket changes as competitor_launch for a competing introduction, fresh competition or a neighbouring launch; supply_interruption for late inbound loads or an inbound interruption named as the cause; holiday_or_celebration for a holiday, celebration or local observance; weather for poor skies or storms; and none when that reading is absent, names no cause, or says there was no convincing explanation or no dominant external trigger, never taking a cause from delivery conditions that are only reported in the risk reading."
+    },
+    {
+      "name": "risk_reading_present",
+      "type": "boolean",
+      "definition": "True if the brief contains a reading headed 'Uncertainty note', 'Risk desk reading' or 'Dispersion and supply brief', and false otherwise."
+    },
+    {
+      "name": "demand_spread",
+      "type": "bounded_score",
+      "definition": "Using only the reading headed 'Uncertainty note', 'Risk desk reading' or 'Dispersion and supply brief', score how widely the demand readings were spread as 0.33 for narrow (a narrow ribbon, a compact interval, outer marks only a short distance apart, a single estimate representing the channels reasonably well), 0.67 for moderate (a noticeable but manageable ribbon, outer marks separated without becoming extreme, a range of roughly four to eight points, a single estimate hiding some meaningful channel differences), 1 for wide (a very broad ribbon, a range of about nine to fifteen points, a single estimate badly obscuring the channel differences), and 0 when no spread is stated."
+    },
+    {
+      "name": "supply_delay_risk",
+      "type": "bounded_score",
+      "definition": "Using only the reading headed 'Uncertainty note', 'Risk desk reading' or 'Dispersion and supply brief', score the stated delivery trouble as 0.25 for low (a one-to-two-day inbound window, late-load exposure in the bottom range, a small minority of loads needing intervention, ample room at the receiving desk), 0.5 for moderate (a two-to-four-day window, a noticeable minority of loads, less room than usual), 0.75 for elevated (a four-to-seven-day window, exposure in the upper-middle range, multiple lanes creating a credible concern, limited room), 1 for high (a window longer than seven days, exposure in the top range, many loads needing intervention, almost no room for another miss), and 0 when no delivery condition is stated."
+    },
+    {
+      "name": "conflicting_readings",
+      "type": "boolean",
+      "definition": "True if the brief gives two statements about the overall take, or two statements about the spread of readings, that point to different levels, and false when information is only missing or the statements are about different categories or different quantities."
+    },
+    {
+      "name": "confidence",
+      "type": "confidence",
+      "definition": "Use 1 when the stated signals map clearly onto these definitions, 0.5 when the wording is ambiguous or two statements conflict, and 0 when the brief has no usable demand or risk statement, without lowering it only because one reading is absent or the spread is wide."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "fields": [
+    {
+      "name": "product_type",
+      "type": "categorical",
+      "levels": [
+        "none",
+        "major_appliance",
+        "small_or_portable_appliance",
+        "replacement_part",
+        "filter_or_consumable",
+        "accessory_or_tool"
+      ],
+      "definition": "Classify the reviewed item as major_appliance for a full-size or installed machine such as a refrigerator, range, cooktop, range hood, dishwasher, washer or dryer; small_or_portable_appliance for a compact, countertop or portable machine such as a portable washer, ice maker or mini fridge; replacement_part for a component that repairs an appliance such as a heating element, igniter, belt, knob or door shelf; filter_or_consumable for filters and supplies that are used up, such as water filters, air filters, cleaning tablets, disposable bags and lint traps, whether or not a replacement schedule is stated; accessory_or_tool for add-ons and reusable items such as hoses, vent kits, covers, stands, brushes and pitchers; and none when the reviews do not make the item clear."
+    },
+    {
+      "name": "repeat_purchase_evidence",
+      "type": "bounded_score",
+      "definition": "Using all shown reviews as the base, with word-for-word copies of a substantive review counted once and short generic reviews such as 'Five Stars' kept separate, score 0 when no review, 0.5 when at least one but fewer than half, and 1 when half or more of the reviews report actually buying this product again or replacing it on a routine schedule, not counting statements that the reviewer would buy it again."
+    },
+    {
+      "name": "price_value_view",
+      "type": "signed_score",
+      "definition": "Count the reviews that make a positive statement about cost or value and the reviews that make a negative one, with a mixed review counted in both groups, then score 0 when the two counts are equal or both zero, -1 when the negative reviews are more numerous, 1 when the positive reviews are more numerous and at least one states a saving against a store price, a repair call, the original brand, a competing product or a new appliance, and 0.5 when the positive reviews are more numerous without such a comparison."
+    },
+    {
+      "name": "failure_report",
+      "type": "bounded_score",
+      "definition": "Using all shown reviews as the base, with word-for-word copies of a substantive review counted once and short generic reviews such as 'Five Stars' kept separate, score 0 when no review, 0.5 when at least one but fewer than half, and 1 when half or more of the reviews report that the product arrived not working, stopped working, broke, leaked or failed at its main job, not counting general dislike or the failure of a different product."
+    },
+    {
+      "name": "early_breakdown",
+      "type": "boolean",
+      "definition": "True only when a review explicitly reports a defect on arrival or a breakdown within the first three months or the first ten uses, not counting routine replacement of a consumable, and false otherwise."
+    },
+    {
+      "name": "fit_or_installation_problem",
+      "type": "bounded_score",
+      "definition": "Using all shown reviews as the base, with word-for-word copies of a substantive review counted once and short generic reviews such as 'Five Stars' kept separate, score 0 when no review, 0.5 when at least one but fewer than half, and 1 when half or more of the reviews report that the product did not fit or match the reviewer's appliance or was hard to install, counting extra parts or modifications only when the reviewer calls them unexpected or needed them to overcome a fit or installation problem."
+    },
+    {
+      "name": "ongoing_use_burden",
+      "type": "bounded_score",
+      "definition": "Using all shown reviews as the base, with word-for-word copies of a substantive review counted once and short generic reviews such as 'Five Stars' kept separate, score 0 when no review, 0.5 when at least one but fewer than half, and 1 when half or more of the reviews describe a practical drawback during normal use, namely excessive noise, slow operation, limited capacity, repeated manual work, an unpleasant smell, or difficult cleaning or storage, not counting failures or fit problems that belong to other fields."
+    },
+    {
+      "name": "listing_or_fulfillment_problem",
+      "type": "bounded_score",
+      "definition": "Using all shown reviews as the base, with word-for-word copies of a substantive review counted once and short generic reviews such as 'Five Stars' kept separate, score 0 when no review, 0.5 when at least one but fewer than half, and 1 when half or more of the reviews report an inaccurate listing claim, a wrong or incomplete shipment, an item that arrived used or damaged, or a late or missing delivery."
+    },
+    {
+      "name": "unresolved_remedy_problem",
+      "type": "bounded_score",
+      "definition": "Using all shown reviews as the base, with word-for-word copies of a substantive review counted once and short generic reviews such as 'Five Stars' kept separate, score 0 when no review, 0.5 when at least one but fewer than half, and 1 when half or more of the reviews report an unanswered support request, refused or ineffective warranty service, an unsuccessful repair, or being unable to get a needed replacement part."
+    },
+    {
+      "name": "customer_abandonment",
+      "type": "bounded_score",
+      "definition": "Using all shown reviews as the base, with word-for-word copies of a substantive review counted once and short generic reviews such as 'Five Stars' kept separate, score 0 when no review, 0.5 when at least one but fewer than half, and 1 when half or more of the reviews report actually returning the product, throwing it away, ceasing to use it or switching to another product because of dissatisfaction, not counting general advice not to buy."
+    },
+    {
+      "name": "sustained_use_success",
+      "type": "bounded_score",
+      "definition": "Using all shown reviews as the base, with word-for-word copies of a substantive review counted once and short generic reviews such as 'Five Stars' kept separate, score 0 when no review, 0.5 when at least one but fewer than half, and 1 when half or more of the reviews say the product still does its job after at least three months or hundreds of uses."
+    },
+    {
+      "name": "safety_hazard_reported",
+      "type": "boolean",
+      "definition": "True when any review reports an injury, fire, smoke, melting, electric shock, flooding or property damage caused by the product, or says the product is a safety hazard, and false otherwise."
+    },
+    {
+      "name": "discovery_led_purchase",
+      "type": "boolean",
+      "definition": "True only when a reviewer says they bought the product after recently finding out that this kind of product exists or after learning about it from another person, a video or another source, and false otherwise."
+    },
+    {
+      "name": "alternative_availability_problem",
+      "type": "boolean",
+      "definition": "True only when a reviewer says this item or a suitable substitute was hard to find elsewhere, unavailable in local stores, or discontinued elsewhere, and false otherwise."
+    },
+    {
+      "name": "confidence",
+      "type": "confidence",
+      "definition": "Use 0 when the reviews give no concrete information about the product, 0.5 when only one distinct review gives concrete information or it is unclear that the reviews describe this item, and 1 when two or more distinct reviews give clear concrete information."
+    }
+  ]
+}

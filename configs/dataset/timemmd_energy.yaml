@@ -1,0 +1,23 @@
+{
+  "provider": "materialized_instances",
+  "dataset_id": "timemmd_energy",
+  "instances_dir": "${TEXTPREDOPT_DATA}/timemmd/timemmd_energy/instances",
+  "source_manifest": "${TEXTPREDOPT_DATA}/timemmd/timemmd_energy/manifest.json",
+  "split_sizes": {
+    "train": 900,
+    "val": 150,
+    "test_id": 150,
+    "test_ood_style": 150,
+    "test_ood_regime": 200
+  },
+  "split_semantics": {
+    "train": "train",
+    "val": "validation",
+    "test_id": "test_id",
+    "test_ood_style": "test_future",
+    "test_ood_regime": "test_future"
+  },
+  "label_type": "weekly_price_rise_above_holding_cost",
+  "label_observation_date": "2024-04-29",
+  "selection_strategy": "configured"
+}

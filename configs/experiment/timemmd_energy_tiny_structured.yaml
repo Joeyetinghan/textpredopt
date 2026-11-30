@@ -1,0 +1,10 @@
+{
+  "name": "timemmd_energy_tiny_structured",
+  "dataset": "../dataset/timemmd_energy_tiny.yaml",
+  "extractor": "../extractor/structured_only.yaml",
+  "predictor": "../predictor/quantile_torch.yaml",
+  "optimizer": "../optimizer/threshold_act_wait.yaml",
+  "artifact_dir": "artifacts/timemmd_energy_tiny",
+  "evaluation_splits": ["test_id", "test_ood_style", "test_ood_regime"],
+  "seed": 13
+}

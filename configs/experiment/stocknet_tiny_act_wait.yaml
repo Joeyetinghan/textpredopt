@@ -1,0 +1,10 @@
+{
+  "name": "stocknet_tiny_act_wait",
+  "dataset": "../dataset/stocknet_portfolio_tiny.yaml",
+  "extractor": "../extractor/tfidf.yaml",
+  "predictor": "../predictor/quantile_torch.yaml",
+  "optimizer": "../optimizer/threshold_act_wait.yaml",
+  "artifact_dir": "artifacts/stocknet_tiny",
+  "evaluation_splits": ["test_id", "test_ood_style", "test_ood_regime"],
+  "seed": 13
+}

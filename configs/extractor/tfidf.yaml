@@ -1,0 +1,7 @@
+{
+  "extractor": "tfidf",
+  "extractor_id": "tfidf",
+  "schema_version": "demandshift_inventory_v1",
+  "max_features": 5000,
+  "ngram_range": [1, 2]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "main_id_medium_v1",
+  "dataset": "../dataset/demandshift_inventory_v1_512.yaml",
+  "extractor": "../extractor/structured_only.yaml",
+  "predictor": "../predictor/quantile_torch.yaml",
+  "optimizer": "../optimizer/newsvendor_saa.yaml",
+  "artifact_dir": "artifacts/shift_sweep_medium_v1",
+  "evaluation_splits": [
+    "test_id"
+  ],
+  "seed": 7
+}

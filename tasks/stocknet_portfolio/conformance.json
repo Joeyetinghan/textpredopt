@@ -1,0 +1,88 @@
+{
+  "schema_version": "textpredopt_conformance_v1",
+  "temporal": true,
+  "decision_maker": {
+    "justification": "A long-only portfolio manager rebalances a fully invested book at the previous exchange close. The manager uses a one-day-ahead excess-return forecast, controls covariance risk and turnover, obeys per-asset position limits, and pays an explicit turnover cost. The continuous CVXPY objective and all registered parameter values are modelling choices declared in the task datasheet.",
+    "citation": "Yumo Xu and Shay B. Cohen, Stock Movement Prediction from Tweets and Historical Prices, ACL 2018, ACL Anthology P18-1183, for the StockNet source and anchor convention; Harry Markowitz, Portfolio Selection, The Journal of Finance 7(1), 1952, for mean-variance portfolio selection."
+  },
+  "evaluation_mass": {
+    "kind": "rolling_origins",
+    "minimum_decision_events_per_origin": 1,
+    "decision_event_key": "optimization_metadata.coupling_key"
+  },
+  "non_degenerate_decision": {
+    "evaluation_seeds": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
+    "split": "test_id",
+    "oracle_scenario_count": null,
+    "trivial_policies": [
+      "equal_weight",
+      "previous_portfolio",
+      "minimum_variance"
+    ]
+  },
+  "evaluation": {
+    "multiseed_report": "artifacts/stocknet_portfolio_continuous/multiseed_report.json",
+    "evaluated_arm": "stocknet_llm_json_ollama_qwen25_3b",
+    "split": "test_id",
+    "trivial_policies": [
+      "equal_weight",
+      "previous_portfolio",
+      "minimum_variance"
+    ],
+    "source_baselines": []
+  },
+  "feature_provenance": {
+    "evaluated_extractor": "configs/extractor/stocknet_llm_json_ollama_qwen25_3b.yaml",
+    "interactions": false,
+    "features": [
+      {"feature": "context.horizon_days", "timing": "as_of_anchor"},
+      {"prefix": "context.label_type=", "timing": "as_of_anchor"},
+      {"feature": "context.num_text_docs", "timing": "as_of_anchor"},
+      {"prefix": "context.target_weekday=", "timing": "as_of_anchor"},
+      {"prefix": "context.task_type=", "timing": "as_of_anchor"},
+      {"prefix": "extract::", "timing": "as_of_anchor", "source": "StockNet tweets whose parsed authoring timestamps fall in the 24-hour window ending at the previous exchange close"},
+      {"feature": "sku.realized_volatility_20", "timing": "as_of_anchor"},
+      {"feature": "sku.return_lag_1", "timing": "as_of_anchor"},
+      {"feature": "sku.return_lag_20", "timing": "as_of_anchor"},
+      {"feature": "sku.return_lag_5", "timing": "as_of_anchor"},
+      {"prefix": "sku.sector=", "timing": "as_of_anchor"},
+      {"prefix": "sku.sku_id=", "timing": "as_of_anchor"},
+      {"feature": "sku.volume_zscore_20", "timing": "as_of_anchor"}
+    ]
+  },
+  "split_integrity": {
+    "ordered_splits": ["train", "val", "test_id"],
+    "anchor_date_feature": "optimization_metadata.anchor_date"
+  },
+  "oracle_ceiling": {
+    "evaluation_seeds": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
+    "split": "test_id",
+    "feasibility_tolerance": 1e-6,
+    "objective_tolerance": 1e-6,
+    "negative_regret_diagnostic_arms": [
+      "structured_only",
+      "stocknet_llm_json_ollama_qwen25_3b",
+      "shuffled_stocknet_llm_json_ollama_qwen25_3b",
+      "entity_date_probe_stocknet_llm_json_ollama_qwen25_3b"
+    ]
+  },
+  "effective_text_sample_size": {
+    "split": "train",
+    "tuned_regularization_path": {
+      "parameter": "l2_penalty",
+      "values": [5e-5, 5e-4, 5e-3]
+    }
+  },
+  "seed_independence": {
+    "split": "test_id",
+    "minimum_distinct_instance_fraction": 0.99
+  },
+  "pretraining_leakage": {
+    "probe_arm": "entity_date_probe_stocknet_llm_json_ollama_qwen25_3b",
+    "reference_arm": "structured_only",
+    "corpus_period": "2014-01-01/2016-01-01",
+    "extractor_cutoffs": {
+      "qwen2.5:3b": "2023-12"
+    }
+  }
+}

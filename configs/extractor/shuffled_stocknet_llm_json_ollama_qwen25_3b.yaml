@@ -1,0 +1,16 @@
+{
+  "extractor": "shuffled_text",
+  "extractor_id": "shuffled_stocknet_llm_json_ollama_qwen25_3b",
+  "schema_version": "stocknet_portfolio_continuous_v1",
+  "seed": 0,
+  "wrapped_extractor": {
+    "extractor": "stocknet_llm_json",
+    "extractor_id": "stocknet_llm_json_ollama_qwen25_3b_unshuffled_internal",
+    "schema_version": "stocknet_portfolio_continuous_v1",
+    "provider": "ollama",
+    "model": "qwen2.5:3b",
+    "temperature": 0.0,
+    "prompt_version": "continuous_v1",
+    "timeout_seconds": 300
+  }
+}

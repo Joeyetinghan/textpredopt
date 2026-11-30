@@ -1,0 +1,7 @@
+{
+  "extractor": "noisy",
+  "extractor_id": "noisy25",
+  "schema_version": "demandshift_inventory_v1",
+  "noise_scale": 0.25,
+  "seed": 7
+}

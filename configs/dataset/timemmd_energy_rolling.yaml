@@ -1,0 +1,27 @@
+{
+  "provider": "materialized_instances",
+  "dataset_id": "timemmd_energy_rolling",
+  "instances_dir": "${TEXTPREDOPT_DATA}/timemmd/timemmd_energy_rolling/s{seed}/instances",
+  "source_manifest": "${TEXTPREDOPT_DATA}/timemmd/timemmd_energy_rolling/s{seed}/manifest.json",
+  "split_sizes": {
+    "train": 156,
+    "val": 26,
+    "test_id": 13,
+    "test_ood_style": 0,
+    "test_ood_regime": 0
+  },
+  "split_semantics": {
+    "train": "train",
+    "val": "validation",
+    "test_id": "test_future",
+    "test_ood_style": "test_future",
+    "test_ood_regime": "test_future"
+  },
+  "label_type": "weekly_price_rise_above_holding_cost",
+  "selection_strategy": "rolling_origins",
+  "rolling_origins": 10,
+  "rolling_seed_start": 13,
+  "rolling_train_weeks": 156,
+  "rolling_validation_weeks": 26,
+  "rolling_test_weeks": 13
+}

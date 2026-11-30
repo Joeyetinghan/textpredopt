@@ -1,0 +1,10 @@
+{
+  "name": "stocknet_tiny_knapsack",
+  "dataset": "../dataset/stocknet_portfolio_tiny.yaml",
+  "extractor": "../extractor/structured_only.yaml",
+  "predictor": "../predictor/quantile_torch.yaml",
+  "optimizer": "../optimizer/stocknet_budget_knapsack.yaml",
+  "artifact_dir": "artifacts/stocknet_tiny",
+  "evaluation_splits": ["test_id", "test_ood_style", "test_ood_regime"],
+  "seed": 13
+}

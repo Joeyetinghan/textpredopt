@@ -1,0 +1,9 @@
+{
+  "extractor": "embeddings",
+  "extractor_id": "embeddings_ollama",
+  "schema_version": "demandshift_inventory_v1",
+  "provider": "ollama",
+  "model": "embeddinggemma",
+  "output_dimensionality": 128,
+  "timeout_seconds": 300
+}

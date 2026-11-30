@@ -1,0 +1,9 @@
+{
+  "optimizer": "mean_variance_portfolio",
+  "optimizer_id": "stocknet_mean_variance_cvxpy",
+  "coupling_key": "coupling_key",
+  "risk_aversion": 5.0,
+  "position_limit": 0.20,
+  "turnover_cost": 0.0010,
+  "solver": "CLARABEL"
+}

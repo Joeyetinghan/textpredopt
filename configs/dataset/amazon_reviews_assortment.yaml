@@ -1,0 +1,23 @@
+{
+  "provider": "materialized_instances",
+  "dataset_id": "amazon_reviews_assortment",
+  "instances_dir": "${TEXTPREDOPT_DATA}/amazon_reviews/amazon_reviews_replenishment_s{seed}/instances",
+  "source_manifest": "${TEXTPREDOPT_DATA}/amazon_reviews/amazon_reviews_replenishment_s{seed}/manifest.json",
+  "split_sizes": {
+    "train": 4000,
+    "val": 600,
+    "test_id": 600,
+    "test_ood_style": 600,
+    "test_ood_regime": 600
+  },
+  "split_semantics": {
+    "train": "train",
+    "val": "validation",
+    "test_id": "test_id",
+    "test_ood_style": "test_id",
+    "test_ood_regime": "test_future"
+  },
+  "label_type": "verified_review_count_next_quarter",
+  "label_observation_date": "2023-04-01",
+  "selection_strategy": "configured"
+}

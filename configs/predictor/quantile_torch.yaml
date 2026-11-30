@@ -1,0 +1,16 @@
+{
+  "predictor": "quantile_linear_auto",
+  "predictor_id": "quantile_linear_auto",
+  "backend": "numpy",
+  "log_target": true,
+  "interactions": true,
+  "quantiles": [0.1, 0.5, 0.9],
+  "learning_rate": 0.05,
+  "epochs": 400,
+  "l2_penalty": 0.0005,
+  "selection": {
+    "enabled": true,
+    "criterion": "decision",
+    "refit_on_train_val": false
+  }
+}

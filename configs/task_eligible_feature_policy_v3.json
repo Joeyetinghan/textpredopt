@@ -1,0 +1,93 @@
+{
+  "feature_policy_id": "task_eligible_feature_policy_v3",
+  "version": "v3",
+  "status": "unregistered_candidate",
+  "opt_in": true,
+  "fit_split": "train",
+  "validation_and_test_transform": "frozen_train_state",
+  "persistent_entity_rule": {
+    "eligibility": "declared_static_task_role",
+    "retain_all_distinct_train_values": true,
+    "unknown_bucket": "__UNKNOWN__",
+    "vocabulary_order": "sorted_after_unknown"
+  },
+  "date_rule": {
+    "literal_dates": "exclude",
+    "registered_calendar_fields": "retain",
+    "new_freshness_features": false,
+    "registered_numeric_age_covariates": {
+      "cyberpatch": [
+        "age_days_at_decision"
+      ]
+    },
+    "note": "age_days_at_decision is days from publication to the decision date D. It is a covariate, not a literal date. No other task gains an age feature."
+  },
+  "state_identity_fields": [
+    "feature_policy_id",
+    "feature_policy_task",
+    "feature_state_digest",
+    "feature_train_row_hash",
+    "source_config_identity",
+    "vectorizer_feature_names_digest"
+  ],
+  "tasks": {
+    "demandshift_inventory": {
+      "persistent_entity": "sku_id",
+      "categorical_fields": [
+        "category",
+        "region_bucket",
+        "region"
+      ]
+    },
+    "timemmd_energy": {
+      "persistent_entity": "sku_id",
+      "categorical_fields": []
+    },
+    "amazon_assortment": {
+      "persistent_entity": "base_item_id",
+      "base_item_derivation": "explicit_field_or_validated_final_at_quarter_suffix",
+      "categorical_fields": []
+    },
+    "cyberpatch": {
+      "persistent_entity": null,
+      "categorical_fields": [
+        "cwe_id",
+        "cvss_attack_vector",
+        "cvss_attack_complexity",
+        "cvss_privileges_required",
+        "cvss_user_interaction"
+      ],
+      "numeric_fields": [
+        "cvss_base_score",
+        "age_days_at_decision"
+      ],
+      "excluded_fields": [
+        "epss_score",
+        "epss_percentile",
+        "epss_date",
+        "published_age_days",
+        "remaining_horizon_days"
+      ]
+    },
+    "stocknet_portfolio": {
+      "persistent_entity": "sku_id",
+      "categorical_fields": [
+        "sector"
+      ]
+    }
+  },
+  "semantic_alignment": {
+    "dynamic_fields": [
+      "per_item",
+      "per_item_effects",
+      "item_effects",
+      "sku_effects",
+      "asset_effects",
+      "cve_effects"
+    ],
+    "routing_identifier_in_feature_name": false,
+    "direct_prompt_renderer": "separate_followup_required"
+  },
+  "supersedes": "task_eligible_feature_policy_v2",
+  "python_side_note": "The v2 policy is hard-coded in src/textpredopt/prediction/task_eligible_feature_policy.py. This JSON declares v3. The CyberPatch v2 runner binds the provider, prompts, decision context, and v3 feature policy directly."
+}

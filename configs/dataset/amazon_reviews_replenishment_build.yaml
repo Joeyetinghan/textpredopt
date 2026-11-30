@@ -1,0 +1,48 @@
+{
+  "provider": "amazon_reviews",
+  "dataset_id": "amazon_reviews_replenishment",
+  "reviews_path": "${TEXTPREDOPT_DATA}/amazon_reviews/raw/Appliances.jsonl.gz",
+  "meta_path": "${TEXTPREDOPT_DATA}/amazon_reviews/raw/meta_Appliances.jsonl.gz",
+  "category": "Appliances",
+  "held_out_subcategory": "Small Appliance Parts & Accessories > Coffee & Espresso Machine Parts & Accessories",
+  "style_split": "test_ood_style",
+  "split_windows": {
+    "train": ["2016Q1", "2018Q4"],
+    "val": ["2019Q1", "2019Q2"],
+    "test_id": ["2019Q3", "2019Q4"],
+    "test_ood_style": ["2019Q3", "2019Q4"],
+    "test_ood_regime": ["2020Q2", "2020Q4"]
+  },
+  "split_sizes": {
+    "train": 4000,
+    "val": 600,
+    "test_id": 600,
+    "test_ood_style": 600,
+    "test_ood_regime": 600
+  },
+  "split_semantics": {
+    "train": "train",
+    "val": "validation",
+    "test_id": "test_id",
+    "test_ood_style": "test_id",
+    "test_ood_regime": "test_future"
+  },
+  "selection_strategy": "configured",
+  "label_type": "verified_review_count_next_quarter",
+  "label_observation_date": "2023-04-01",
+  "lookback_quarters": 4,
+  "min_prior_reviews": 1,
+  "max_reviews_per_instance": 12,
+  "max_review_chars": 1200,
+  "max_total_text_chars": 6000,
+  "demand_scale": 100.0,
+  "margin_rate": 0.30,
+  "salvage_rate": 0.25,
+  "shelf_cost_rate": 0.20,
+  "capacity_multiplier": 2.0,
+  "capacity_floor_units": 1.0,
+  "fallback_price": 30.91,
+  "min_price": 5.0,
+  "max_price": 500.0,
+  "text_provenance": "as_of_declared_window"
+}

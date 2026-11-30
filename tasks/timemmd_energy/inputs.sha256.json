@@ -1,0 +1,528 @@
+{
+  "schema": "input_hash_manifest_v1",
+  "dataset": "timemmd_energy_paper",
+  "note": "Pins from the archived seven-day Fuel input view and its v4 labels.",
+  "seed_range_inclusive": [
+    13,
+    22
+  ],
+  "raw_sources": [
+    {
+      "path": "timemmd/numerical/Energy/Energy.csv",
+      "bytes": 140287,
+      "sha256": "94313cefb3459f04b58ec814da5d817a694e767cc52de0ce09d4de4efdad02ee"
+    },
+    {
+      "path": "timemmd/textual/Energy/Energy_report.csv",
+      "bytes": 246231,
+      "sha256": "36fa229dca003f40d4fb8c816a8ddfde2e020fca1f14572b3ce81a368e948fe8"
+    },
+    {
+      "path": "timemmd/textual/Energy/Energy_search.csv",
+      "bytes": 973438,
+      "sha256": "f9023e6fcb635731a74f248dcf5ceb8aeca48870f3fc559f2173b7aae790b595"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o01/inputs/test_id.jsonl",
+      "bytes": 212095,
+      "sha256": "6a30ee3be6794754a1baa0ffd4c30f8a796e6dc49f0fa17082bed61bab35d5e3"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o01/labels/test_id.jsonl",
+      "bytes": 116330,
+      "sha256": "de68a68eaea4f905fe025511859c50ea1c1582724ec73dc812bec65874eff2c6"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o01/inputs/test_ood_regime.jsonl",
+      "bytes": 82424,
+      "sha256": "4afd93e05f60d822aa5acb2775756d5abad94ea796e331462d8eb9c1d5618a23"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o01/labels/test_ood_regime.jsonl",
+      "bytes": 45254,
+      "sha256": "144f271aa1c35f903435d6211d64b5ef24331e81f2b8acc9709aa557771d214b"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o01/inputs/test_ood_style.jsonl",
+      "bytes": 77297,
+      "sha256": "59bd975e61e96dc3e85c974ecc233be6b617b2495db4600c20ea834ac91cdba8"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o01/labels/test_ood_style.jsonl",
+      "bytes": 42068,
+      "sha256": "64cf86b208706f5731a6402a88b8c907f3b714be98a65ac0969acd40f4ecd492"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o01/inputs/train.jsonl",
+      "bytes": 924930,
+      "sha256": "77c3ee61f3b56b16bd804eea7db766ee844613d51f21b354aa6b238013edc3d1"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o01/labels/train.jsonl",
+      "bytes": 504818,
+      "sha256": "6b9f0c935c1ff388d970e8c48660fe7a3f3611fa4072373c577df5db0fe9d89a"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o01/inputs/validation.jsonl",
+      "bytes": 171931,
+      "sha256": "101c64fb9b8bbffd475464b4be8419e1e1b26717752065bb3515f1cf93e9b67d"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o01/labels/validation.jsonl",
+      "bytes": 83853,
+      "sha256": "fe3ca2e959ae6b061d480c88cf6ac93bacc19eb874c8c476af5aef2a842d80a9"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o02/inputs/test_id.jsonl",
+      "bytes": 218035,
+      "sha256": "bf0cd328c0a1cd6aba2e4ec4fc43c508c029d1478a8c83f1bdf03e76c2eee77e"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o02/labels/test_id.jsonl",
+      "bytes": 119598,
+      "sha256": "6d44c86dc1b891649357172f88fd71bf21fdf09aa9fd3dd4f7db437bfdb55c6b"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o02/inputs/test_ood_regime.jsonl",
+      "bytes": 76465,
+      "sha256": "18fb039066b27639ad2d259c7da308ad71f6a1077eea6046c0c30382bb4bfb24"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o02/labels/test_ood_regime.jsonl",
+      "bytes": 42152,
+      "sha256": "e7e22948ccfc6066392847d5bf020d4fa62a61c51c124aec87e458ac2c24707f"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o02/inputs/test_ood_style.jsonl",
+      "bytes": 76439,
+      "sha256": "79101bbce706762686a4047c898b1f3ee81fa9f660f1032c92d5c3f35cd4a6ca"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o02/labels/test_ood_style.jsonl",
+      "bytes": 42041,
+      "sha256": "97b8f6181cbbda5fc536f129d5d3500c85fd170271e6cb5f15ca52c5f2e9c5ae"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o02/inputs/train.jsonl",
+      "bytes": 969422,
+      "sha256": "f290eae1311bac6d68c55e90d03d32a8d488e2e2b98af41bd9eec42449834957"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o02/labels/train.jsonl",
+      "bytes": 504012,
+      "sha256": "c96833f28970e1c0d7b2473f61069dacbe1a42c35ff83af18f335e157fd91dd9"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o02/inputs/validation.jsonl",
+      "bytes": 154889,
+      "sha256": "c803689506e8c555a2a56362fe684fc8252d8c97cab792bede747c2e708e09da"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o02/labels/validation.jsonl",
+      "bytes": 84037,
+      "sha256": "d2ee02fe28aaddd5fb99b0694e986a9f520ebede098ea22c41978ef36357528c"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o03/inputs/test_id.jsonl",
+      "bytes": 123801,
+      "sha256": "f9c5a7f67bde51697a8313a92154562a805fbd14219de9002194554369d3a54f"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o03/labels/test_id.jsonl",
+      "bytes": 68217,
+      "sha256": "3328b5eae3c6505f62b567baa6ce1d1af5375b57e190e3634f0e5b35992e0ffe"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o03/inputs/test_ood_regime.jsonl",
+      "bytes": 170916,
+      "sha256": "89aee91350a6c73f6eba4bc2d2dbd991e3bdf01cd3384d9741267310b1d13d17"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o03/labels/test_ood_regime.jsonl",
+      "bytes": 94211,
+      "sha256": "3231efbf8c47b82bc41e7ad13e5888b0bc49b56385712456594ed26515a4cdb8"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o03/inputs/test_ood_style.jsonl",
+      "bytes": 77548,
+      "sha256": "2d3dc5e1da9d59efd6180eea98451b54fc745888cdc7e6dc8e7ce9b22569a55e"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o03/labels/test_ood_style.jsonl",
+      "bytes": 42182,
+      "sha256": "1aee035856227ec554d4803dc1ac5bcf828469743ab8a1ea4e8aaaedb7cfabc5"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o03/inputs/train.jsonl",
+      "bytes": 976305,
+      "sha256": "4a1d6039f53ba0b3c0fde73986c79ae2f50c0fc9d93a893da2f0759f8f8c1223"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o03/labels/train.jsonl",
+      "bytes": 503354,
+      "sha256": "d1adc92e5b89d8821b1083ff56f951c9008be4051bf8d432274c564db5ba5a59"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o03/inputs/validation.jsonl",
+      "bytes": 171592,
+      "sha256": "9ad7033d9eab8f5be012d1293c11d5b57f358d481b814414defed96bf2d603ac"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o03/labels/validation.jsonl",
+      "bytes": 84007,
+      "sha256": "00da46481ec9cd27e97e30910e4ac15be7bea3f3c817c751cf66016707005ae1"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o04/inputs/test_id.jsonl",
+      "bytes": 95827,
+      "sha256": "f37fd91c53fb0dbacbb88833d63ae745bcddbb5d345a4aea073af6fc5d7309b9"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o04/labels/test_id.jsonl",
+      "bytes": 51972,
+      "sha256": "a945af5ef9ab6e9310b9f1232a1880cab09fbefd9fed1fd7b998388fbcc273b4"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o04/inputs/test_ood_regime.jsonl",
+      "bytes": 194682,
+      "sha256": "627a90e0d3ae1f3a76952e98cae986cb94e592c34572963478b9818b08ba48e9"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o04/labels/test_ood_regime.jsonl",
+      "bytes": 107155,
+      "sha256": "378290a33d432e3b74e5a510d7536fca8df5892d32f0aee681cf01d09bf6b4bb"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o04/inputs/test_ood_style.jsonl",
+      "bytes": 77562,
+      "sha256": "b224c69d3f2446572c0a8bb5e05ca0770982594ceb2a7c05930b3c2ac19f9c78"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o04/labels/test_ood_style.jsonl",
+      "bytes": 42291,
+      "sha256": "deda9bf3246e25fb9d1c1cc66f141acc9ead1449a145850b6542ed44b168343e"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o04/inputs/train.jsonl",
+      "bytes": 979145,
+      "sha256": "3b072e6fc80362accf2f27b785ad6650a9c79fc8dc0dfeafffbb084c9d015133"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o04/labels/train.jsonl",
+      "bytes": 503817,
+      "sha256": "f853900d009bf0244c06805517166fa41840b7e8ead8d7a74b94b7e8321cf171"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o04/inputs/validation.jsonl",
+      "bytes": 153350,
+      "sha256": "f878316bce58c1d4c7d199ef428d08e04dce5c7688fff6c3fa56b65fb7a21780"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o04/labels/validation.jsonl",
+      "bytes": 84561,
+      "sha256": "f3ebdcacab4e60c482e6fa5ee6ccfc6cde273917fa1182a4e71b8f41531f5848"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o05/inputs/test_id.jsonl",
+      "bytes": 147981,
+      "sha256": "1bffcfb67b92441dbd42b453acb8a06e61a486131821ad7fea5a7a4fdd87cb50"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o05/labels/test_id.jsonl",
+      "bytes": 81201,
+      "sha256": "7e8c7c28922de4e875cd54d9e97a510794f01cb045eccb66a71ed1a385722aff"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o05/inputs/test_ood_regime.jsonl",
+      "bytes": 147669,
+      "sha256": "b1279358cad9d33b121e10547382c45fd2f5c371a1d8de1807846a5ffb54a554"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o05/labels/test_ood_regime.jsonl",
+      "bytes": 81412,
+      "sha256": "2ddbf152c8482d42423da571ccbad2f33aa2de9f6023e1cfa88859add1eba52b"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o05/inputs/test_ood_style.jsonl",
+      "bytes": 76743,
+      "sha256": "970e89b1f655740be3dfa86f4dabc7ab2f3ac486955ea872faca042227da5dc4"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o05/labels/test_ood_style.jsonl",
+      "bytes": 42256,
+      "sha256": "2e752afd1868fe25a81559c96ae86ee201ddc25c44a0e8b1de25ae31f72941f9"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o05/inputs/train.jsonl",
+      "bytes": 978792,
+      "sha256": "7102d8ec8a473dd7ba8f8a0f4907e74c69f947ca67d8c47205f0a6ef104cf838"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o05/labels/train.jsonl",
+      "bytes": 505012,
+      "sha256": "0647781d17a70b85fef0df08c719339075d9e1f24ceba08c1468413ebc894baf"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o05/inputs/validation.jsonl",
+      "bytes": 169332,
+      "sha256": "0b75973172fbf387f7d65cb7639dbea27d6bb5320d8477112138a700305697b4"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o05/labels/validation.jsonl",
+      "bytes": 84414,
+      "sha256": "8a287f0674e6410719969ca5eec70bdbaf64f1cc9810859e89c88089179debb3"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o06/inputs/test_id.jsonl",
+      "bytes": 206616,
+      "sha256": "f660ede035dd689c30da4f000d8314712122622feb25fc10cd03088ef66b8a32"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o06/labels/test_id.jsonl",
+      "bytes": 113725,
+      "sha256": "c99a7d18868ab4fdd8655c9ed3fef62bc00c9c6f3e03657e3d10cb7528812c9c"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o06/inputs/test_ood_regime.jsonl",
+      "bytes": 89028,
+      "sha256": "a5813058f141824d00642c42213f68010ade0c700d11e30ef3bbbeb54e18ae06"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o06/labels/test_ood_regime.jsonl",
+      "bytes": 48823,
+      "sha256": "2090305b2154363a7d2408105569882d9e793ca52758bce7f2031c11cc2c6e08"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o06/inputs/test_ood_style.jsonl",
+      "bytes": 77175,
+      "sha256": "02c654d3425d0f3cc9e262fc5d04d3c9d47bc4ea9975ad8ee7e17cdefd486209"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o06/labels/test_ood_style.jsonl",
+      "bytes": 42260,
+      "sha256": "fd54cfba20e0ab6e6d998ce124be7bee55a1c6dd41d5441933592cb6ed58da24"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o06/inputs/train.jsonl",
+      "bytes": 966571,
+      "sha256": "b98ba21fbd7a2d9a6e645fc29971d62fc3adb9bed1c870f572664942910cc545"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o06/labels/train.jsonl",
+      "bytes": 505734,
+      "sha256": "62f4920022bd17c8eb123009f01287d2dcdc223e3fe99c554b0c053ae3a60ba8"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o06/inputs/validation.jsonl",
+      "bytes": 164444,
+      "sha256": "b5f95cc9fb2aca0e422ff615889644b42c8a257f76e4472e38a7f88e04756ca0"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o06/labels/validation.jsonl",
+      "bytes": 84564,
+      "sha256": "c92af596d41b67a56dd5425b5575bfbb3775e7f5ae36ee5fc6c30627f7822f53"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o07/inputs/test_id.jsonl",
+      "bytes": 159057,
+      "sha256": "044545f97120fff5ebd1b52be1740bd480561276642cb177614d2539e92e8428"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o07/labels/test_id.jsonl",
+      "bytes": 87607,
+      "sha256": "ea19178fda3f9ced2b336b2ddc2eaab78f1b5f21f36966d58c59f0fde8279db3"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o07/inputs/test_ood_regime.jsonl",
+      "bytes": 135665,
+      "sha256": "00070c2aab6d7fb6f8f6109b4392775dd42d15b1eb55ecdafa252f1492ddcdaa"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o07/labels/test_ood_regime.jsonl",
+      "bytes": 74740,
+      "sha256": "75e18bb9b1788f1d1bb4ead514b850323f9b7e1b3d5a5e145422414d0d284f4a"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o07/inputs/test_ood_style.jsonl",
+      "bytes": 77326,
+      "sha256": "9d87f6b1d0482121c7adc574128fd423b87cd80132ab55f04a88e6b62bdb28cc"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o07/labels/test_ood_style.jsonl",
+      "bytes": 42237,
+      "sha256": "3db5006a6a8ab3d93582748e036a249b224b77e45b21ede8e677d6667242f11b"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o07/inputs/train.jsonl",
+      "bytes": 995428,
+      "sha256": "42551791a5e18258746b0b1a42b97ebb17b4c06fd3ba79e91b5a697d9293b374"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o07/labels/train.jsonl",
+      "bytes": 506073,
+      "sha256": "d9d60e7027826ffe6c1205bd08918b693b55919bc41b929227b66c602d1d4cdd"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o07/inputs/validation.jsonl",
+      "bytes": 154244,
+      "sha256": "149c27420e5bce8dfdf55dcaa33d5ee20f4eb8f910039d0e28e9e8d36f8d9491"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o07/labels/validation.jsonl",
+      "bytes": 84450,
+      "sha256": "de8eebd156a32d5af55b9c0548f834dcf792e0473f9922090736d467175a24b1"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o08/inputs/test_id.jsonl",
+      "bytes": 170686,
+      "sha256": "6ec8ed1e1481a8c714917f88b83df9ab5dfc58bb52a1b6c75a67647110eb01c4"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o08/labels/test_id.jsonl",
+      "bytes": 93902,
+      "sha256": "9b107f36d5ae7db2314cdda40214ab17ace787e33becdf4b789debd859c36cb4"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o08/inputs/test_ood_regime.jsonl",
+      "bytes": 123486,
+      "sha256": "cba0f47712df3168cc9706e455d377e1d06ac31a8129d0be64b237c7fdcd6f2e"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o08/labels/test_ood_regime.jsonl",
+      "bytes": 68136,
+      "sha256": "eef2ab1e9b7d30de2fe29de3debc8d69a7554b91e8c3d558d659f3fd4ebe3724"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o08/inputs/test_ood_style.jsonl",
+      "bytes": 77289,
+      "sha256": "e1e5464a7207d24c3fff14f84e2f90ca4ef85c535ff8f96817eefb685b50c090"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o08/labels/test_ood_style.jsonl",
+      "bytes": 42224,
+      "sha256": "bbfd14f1215ff67d8898f6134f2c938fae8e9d73967944e92d0fa56815050678"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o08/inputs/train.jsonl",
+      "bytes": 964588,
+      "sha256": "49cc3c0dc585355a9200e6ffd2be3c7fb81b66231b34e0b1ece6c1d10de5840d"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o08/labels/train.jsonl",
+      "bytes": 506220,
+      "sha256": "33914e01eee84b09bdc924a46ce810daa75ff7442d1e0f48bb2e54ba6fffcb5d"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o08/inputs/validation.jsonl",
+      "bytes": 170791,
+      "sha256": "2b1f7b945820942a0969b80f6ed6b1cbbff134135de3b76598ae49d54486f888"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o08/labels/validation.jsonl",
+      "bytes": 84332,
+      "sha256": "82d967fc75fe04eaa8e9242ce81cb58fe396d0a5e16584d302ff945539034d51"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o09/inputs/test_id.jsonl",
+      "bytes": 129375,
+      "sha256": "4214b4aad82701a3a42dde35ccc29c0635af88c47a71ce0c3f1e777669192c59"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o09/labels/test_id.jsonl",
+      "bytes": 71183,
+      "sha256": "4c999156f4d1f8ac746fe03708433655fdc718ecd7403a0fa76e5e4ce4358fb2"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o09/inputs/test_ood_regime.jsonl",
+      "bytes": 164656,
+      "sha256": "fc502e9d1336a97459c98b7649bacc04b31c7ccd1a7f8717ab260255d4a93cc7"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o09/labels/test_ood_regime.jsonl",
+      "bytes": 90743,
+      "sha256": "3fb9365935863c2e522ae27bb2f0648182cf4c88db5d8c3ed31b2f880646fc48"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o09/inputs/test_ood_style.jsonl",
+      "bytes": 77089,
+      "sha256": "337dbcbf16bd26be0198703f49402b259772b325228b9178b151bbec40c7d13e"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o09/labels/test_ood_style.jsonl",
+      "bytes": 42028,
+      "sha256": "9edf703d140ca76ac6ebffb09f1542e4680591e5afaec34c3ea322c58de719fd"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o09/inputs/train.jsonl",
+      "bytes": 977955,
+      "sha256": "2aa16ed67ab6f2f36b23af92cade6acb5dde6ada91fbc8b34600e04ec7082839"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o09/labels/train.jsonl",
+      "bytes": 505688,
+      "sha256": "69a726d417d66dbf35c7689e10fa5dd2344ed692d609b5e65eaa821b78829bc7"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o09/inputs/validation.jsonl",
+      "bytes": 153118,
+      "sha256": "a3cbb952537d3c60718e8f09ba19cc437307e30744f721ee4d863d4fe2cfa387"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o09/labels/validation.jsonl",
+      "bytes": 84257,
+      "sha256": "94507d833c69dd089323213d7fab8bb68683d2a02e2b9d3ba8f6404ed0df1944"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o10/inputs/test_id.jsonl",
+      "bytes": 88291,
+      "sha256": "a8e24cf6b20c9b468bf39561660d32254ae938eaae27b6956588fc7c4655b2bb"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o10/labels/test_id.jsonl",
+      "bytes": 48517,
+      "sha256": "87ec11818e8d09c6dfe0aef358b4d1db9988e90cbb1143d113606a6363907fd0"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o10/inputs/test_ood_regime.jsonl",
+      "bytes": 206097,
+      "sha256": "62e7b1e48e4e0e7d59f17c663ee8264ba5c26879a48984560073c12b7f07bc81"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o10/labels/test_ood_regime.jsonl",
+      "bytes": 113307,
+      "sha256": "939b42a06e554e38fdf1b0fcf18b4724eb456d34dd1a5fde94a7d6f38b3747a8"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o10/inputs/test_ood_style.jsonl",
+      "bytes": 76458,
+      "sha256": "3af9794e378920b465de9b2e032315578f803aebc38559a6a18196431d9f9ecd"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o10/labels/test_ood_style.jsonl",
+      "bytes": 42105,
+      "sha256": "de03691bc390c0a6b369c8f6739bf95af76491faf681f335986ee6661fd9340e"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o10/inputs/train.jsonl",
+      "bytes": 976702,
+      "sha256": "f9687e4a317853356085706dff69d13aa2eee4c525665468927a25c901fc4d78"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o10/labels/train.jsonl",
+      "bytes": 505031,
+      "sha256": "644266fde3822c64038d87a3f9c62d502711de1ccd0a0d467c06c93b44f84516"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o10/inputs/validation.jsonl",
+      "bytes": 167766,
+      "sha256": "4dbfa40f50790ce364d1d05e4ed0f4e570d1be371201750fde8a33f9f79c8078"
+    },
+    {
+      "path": "timemmd_energy_63w_successor_v5e7_o10/labels/validation.jsonl",
+      "bytes": 83956,
+      "sha256": "6af4f7acf691b51b6941a6b64a00c47f598407fdc74ccb818002d0928e61efa7"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "provider": "timemmd_energy",
+  "dataset_id": "timemmd_energy_rolling",
+  "prices_path": "${TEXTPREDOPT_DATA}/timemmd/numerical/Energy/Energy.csv",
+  "report_path": "${TEXTPREDOPT_DATA}/timemmd/textual/Energy/Energy_report.csv",
+  "search_path": "${TEXTPREDOPT_DATA}/timemmd/textual/Energy/Energy_search.csv",
+  "split_sizes": {
+    "train": 156,
+    "val": 26,
+    "test_id": 13,
+    "test_ood_style": 0,
+    "test_ood_regime": 0
+  },
+  "split_semantics": {
+    "train": "train",
+    "val": "validation",
+    "test_id": "test_future",
+    "test_ood_style": "test_future",
+    "test_ood_regime": "test_future"
+  },
+  "selection_strategy": "rolling_origins",
+  "label_type": "weekly_price_rise_above_holding_cost",
+  "label_observation_date": "2024-04-29",
+  "lookback_weeks": 4,
+  "max_lookahead_days": 7,
+  "holding_cost_rate": 0.005,
+  "consumption_units": 1000.0,
+  "residual_loss_fraction": 0.05,
+  "storage_budget_fraction": 0.3,
+  "text_provenance": "as_of_declared_window",
+  "min_anchor_date": null,
+  "max_anchor_date": null,
+  "max_instances": null,
+  "rolling_origins": 10,
+  "rolling_seed_start": 13,
+  "rolling_train_weeks": 156,
+  "rolling_validation_weeks": 26,
+  "rolling_test_weeks": 13
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "textpredopt_conformance_v1",
+  "temporal": true,
+  "decision_maker": {
+    "justification": "A commercial fuel buyer holds one pre-buy-versus-wait decision per week for each of nine U.S. retail gasoline markets: pre-buy next week's consumption at this week's posted price and pay a week of carry, or wait and pay next week's unknown price. The buyer, consumption volume, and storage capacity are stylized; the decision is timed against the EIA weekly retail price survey.",
+    "citation": "U.S. Energy Information Administration, Gasoline and Diesel Fuel Update, https://www.eia.gov/petroleum/gasdiesel/."
+  },
+  "evaluation_mass": {
+    "kind": "rolling_origins",
+    "minimum_decision_events_per_origin": 13
+  },
+  "non_degenerate_decision": {
+    "evaluation_seeds": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
+    "split": "test_id",
+    "trivial_policies": ["always_wait", "always_act"]
+  },
+  "evaluation": {
+    "multiseed_report": "artifacts/timemmd_energy_rolling/multiseed_report.json",
+    "evaluated_arm": "timemmd_llm_json_ollama_qwen25_3b",
+    "split": "test_id",
+    "trivial_policies": ["always_wait", "always_act"],
+    "source_baselines": []
+  },
+  "feature_provenance": {
+    "evaluated_extractor": "configs/extractor/timemmd_llm_json_ollama_qwen25_3b.yaml",
+    "interactions": true,
+    "features": [
+      {"feature": "context.holding_cost_rate", "timing": "as_of_anchor"},
+      {"feature": "context.horizon_weeks", "timing": "as_of_anchor"},
+      {"feature": "context.is_summer_driving_season", "timing": "as_of_anchor"},
+      {"prefix": "context.label_type=", "timing": "as_of_anchor"},
+      {"feature": "context.month", "timing": "as_of_anchor"},
+      {
+        "feature": "context.num_text_docs",
+        "timing": "as_of_declared_window",
+        "source": "Count of Time-MMD Energy report and search facts assigned to the anchor week",
+        "declaration": "Time-MMD assigns facts to date windows but provides no authoring timestamps. The count of assigned facts can therefore reflect text whose availability at the decision anchor is unverifiable. The materializer retains this numeric count and declares the same timing limit as the extracted text features."
+      },
+      {"prefix": "context.task_type=", "timing": "as_of_anchor"},
+      {"feature": "context.week_of_year", "timing": "as_of_anchor"},
+      {
+        "prefix": "extract::",
+        "timing": "as_of_declared_window",
+        "source": "Time-MMD Energy report and search facts",
+        "declaration": "Time-MMD assigns every Energy fact to a date window but records no authoring timestamp, so availability at the anchor cannot be verified. The adapter parses explicit dates, drops a fact when its latest mentioned date is more than seven days after its window, and moves the anchor forward to the latest retained mentioned date. This bounds obvious post-window exposure but cannot prove when undated facts were available."
+      },
+      {"feature": "sku.consumption_units", "timing": "as_of_anchor"},
+      {"feature": "sku.holding_cost", "timing": "as_of_anchor"},
+      {"feature": "sku.price", "timing": "as_of_anchor"},
+      {"prefix": "sku.price_lag_", "timing": "as_of_anchor"},
+      {"feature": "sku.price_mean", "timing": "as_of_anchor"},
+      {"feature": "sku.price_std", "timing": "as_of_anchor"},
+      {"prefix": "sku.return_lag_", "timing": "as_of_anchor"},
+      {"prefix": "sku.sku_id=", "timing": "as_of_anchor"},
+      {"feature": "sku.spread_vs_national", "timing": "as_of_anchor"}
+    ]
+  },
+  "split_integrity": {
+    "ordered_splits": ["train", "val", "test_id"],
+    "anchor_date_feature": "structured_covariates.context.anchor_date"
+  },
+  "oracle_ceiling": {},
+  "effective_text_sample_size": {
+    "split": "train",
+    "tuned_regularization_path": {
+      "parameter": "l2_penalty",
+      "values": [0.00005, 0.0005, 0.005]
+    }
+  },
+  "seed_independence": {
+    "split": "test_id",
+    "minimum_distinct_instance_fraction": 0.99
+  },
+  "pretraining_leakage": {
+    "probe_arm": "entity_date_probe_timemmd_llm_json_ollama_qwen25_3b",
+    "reference_arm": "structured_only",
+    "corpus_period": "2018-05-13/2024-04-28",
+    "extractor_cutoffs": {
+      "qwen2.5:3b": "2023-12"
+    }
+  }
+}

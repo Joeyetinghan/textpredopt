@@ -1,0 +1,17 @@
+{
+  "name": "timemmd_energy_rolling_multiseed",
+  "dataset": "../dataset/timemmd_energy_rolling.yaml",
+  "extractor": "../extractor/structured_only.yaml",
+  "extractors": [
+    "../extractor/structured_only.yaml",
+    "../extractor/timemmd_llm_json_ollama_qwen25_3b.yaml",
+    "../extractor/shuffled_timemmd_llm_json_ollama_qwen25_3b.yaml",
+    "../extractor/entity_date_probe_timemmd_llm_json_ollama_qwen25_3b.yaml"
+  ],
+  "predictor": "../predictor/quantile_torch.yaml",
+  "optimizer": "../optimizer/threshold_act_wait.yaml",
+  "artifact_dir": "artifacts/timemmd_energy_rolling",
+  "evaluation_splits": ["test_id"],
+  "seed": 13,
+  "refit_on_train_val": false
+}

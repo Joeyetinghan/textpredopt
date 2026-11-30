@@ -1,0 +1,5 @@
+{
+  "extractor": "oracle",
+  "extractor_id": "oracle_semantic",
+  "schema_version": "demandshift_inventory_v1"
+}

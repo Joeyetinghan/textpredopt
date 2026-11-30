@@ -1,0 +1,6 @@
+{
+  "optimizer": "newsvendor_saa",
+  "optimizer_id": "newsvendor_saa",
+  "oracle_n_scenarios": 200,
+  "scenario_probabilities": [0.25, 0.5, 0.25]
+}

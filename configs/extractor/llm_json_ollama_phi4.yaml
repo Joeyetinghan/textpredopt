@@ -1,0 +1,10 @@
+{
+  "extractor": "llm_json",
+  "extractor_id": "llm_json_ollama_phi4",
+  "schema_version": "demandshift_inventory_v1",
+  "provider": "ollama",
+  "model": "phi4:latest",
+  "temperature": 0.0,
+  "prompt_version": "v1",
+  "timeout_seconds": 300
+}

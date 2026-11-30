@@ -1,0 +1,39 @@
+{
+  "fields": [
+    {
+      "name": "company_news_direction",
+      "type": "signed_score",
+      "definition": "For concrete news about the target company in the posts, take the strongest favorable item (1 for results or guidance explicitly said to beat expectations or to be raised, 0.5 for other concrete good news such as stronger sales, a successful trial, a new contract or a favorable ruling, 0 for none) and the strongest adverse item (1 for results or guidance explicitly said to miss expectations or to be cut, 0.5 for other concrete bad news such as weaker sales, a failed trial, a recall, a fine or an operating disruption, 0 for none), and give the favorable value minus the adverse value, counting a rumor or unconfirmed report as 0.5 at most and not counting opinions, analyst ratings, past share-price moves or news about another company."
+    },
+    {
+      "name": "analyst_rating_change",
+      "type": "signed_score",
+      "definition": "Score 1 when an analyst raises the target stock's rating or price target, -1 when an analyst lowers it, and 0 when no change is reported, changes go both ways, or the target company is the one rating another company."
+    },
+    {
+      "name": "stock_sentiment",
+      "type": "signed_score",
+      "definition": "Count the distinct posts that state a bullish view of the target stock (a buy recommendation, a long position, an expectation that the price will rise) and those that state a bearish view (a sell recommendation, a short position, an expectation that the price will fall), and score 1 when all such views are bullish, 0.5 when bullish views outnumber bearish ones, 0 when there are none or the counts are equal, -0.5 when bearish views outnumber bullish ones, and -1 when all are bearish, counting an options position only when the post makes its direction clear and not counting bare mentions of calls or puts, clearly long-term views, descriptions of past price moves, or a copied post more than once."
+    },
+    {
+      "name": "upcoming_event_mentioned",
+      "type": "boolean",
+      "definition": "True when the posts mention a scheduled or expected upcoming event for the target company, such as an earnings report, a trial result, a regulatory decision, a product launch or a deal decision, and false otherwise."
+    },
+    {
+      "name": "market_or_sector_tone",
+      "type": "signed_score",
+      "definition": "Score 1 when the posts give a favorable forward-looking view of the overall market or of the target stock's sector, -1 for an unfavorable view, and 0 when there is none or the views conflict, not counting descriptions of price moves that have already happened."
+    },
+    {
+      "name": "target_specific_share",
+      "type": "bounded_score",
+      "definition": "Give the fraction of distinct posts that state a fact or a view about the target stock itself, counting a copied post once and not counting bare links, advertisements, ticker lists or another company's news that only tags the target, with 0 when none qualify."
+    },
+    {
+      "name": "confidence",
+      "type": "confidence",
+      "definition": "Use 1 when the relevant statements are clear and clearly about the target stock, 0.5 when their wording or attribution is partly ambiguous or the only directional evidence is presented as a rumor or unconfirmed report, and 0 when there is no usable statement or the visible text cannot settle which stock is the target, in which case every stock-specific field takes its neutral value; the ticker token that appears most often is only a clue to the target, the same attribution and copied-post rules apply to every field, and clear statements that disagree with each other do not lower confidence."
+    }
+  ]
+}

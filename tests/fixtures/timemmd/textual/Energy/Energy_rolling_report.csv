@@ -1,0 +1,3 @@
+,start_date,end_date,fact,preds
+0,2011-12-19,2011-12-23,"A fictional fuel depot posted a price of $4.73 per gallon on December 26, 2011.",SYNTHETIC_PREDS_TEXT_MUST_NOT_REACH_AN_INSTANCE.
+1,2012-01-02,2012-01-06,"Analysts expect the spring maintenance season to end by February 20, 2012, which is well past this reporting week.",SYNTHETIC_PREDS_TEXT_MUST_NOT_REACH_AN_INSTANCE.

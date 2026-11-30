@@ -1,0 +1,14 @@
+{
+  "extractor": "timemmd_llm_json",
+  "extractor_id": "timemmd_llm_json_fuel_purchase_timing_frozen_v1_prediction_only",
+  "schema_version": "fuel_purchase_timing_frozen_v1",
+  "provider": "vllm",
+  "model": "google/gemma-4-E2B-it",
+  "temperature": 0.0,
+  "prompt_version": "evidence_neutral_v1",
+  "prompt_mode": "prediction_only",
+  "num_predict": 1024,
+  "max_retries": 0,
+  "supports_json_schema": true,
+  "timeout_seconds": 300
+}

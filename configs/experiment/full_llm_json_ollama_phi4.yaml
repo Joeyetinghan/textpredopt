@@ -1,0 +1,14 @@
+{
+  "name": "full_llm_json_ollama_phi4",
+  "dataset": "../dataset/demandshift_inventory_v1.yaml",
+  "extractor": "../extractor/llm_json_ollama_phi4.yaml",
+  "predictor": "../predictor/quantile_torch.yaml",
+  "optimizer": "../optimizer/newsvendor_saa.yaml",
+  "artifact_dir": "artifacts/ollama_compare",
+  "evaluation_splits": [
+    "test_id",
+    "test_ood_style",
+    "test_ood_regime"
+  ],
+  "seed": 7
+}

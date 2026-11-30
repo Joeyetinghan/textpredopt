@@ -1,0 +1,32 @@
+{
+  "provider": "stocknet_portfolio",
+  "dataset_id": "stocknet_portfolio_tiny",
+  "price_dir": "tests/fixtures/stocknet/price/raw",
+  "tweet_dir": "tests/fixtures/stocknet/tweet/raw",
+  "split_semantics": {
+    "train": "train",
+    "val": "validation",
+    "test_id": "test_id",
+    "test_ood_style": "test_id",
+    "test_ood_regime": "test_future"
+  },
+  "holdout_sector": "healthcare",
+  "min_target_date": "2014-01-15",
+  "train_end_date": "2014-03-14",
+  "val_end_date": "2014-04-11",
+  "label_observation_date": "2014-05-30",
+  "regime_window_months": 1,
+  "min_val_trading_days": 5,
+  "lookback_days": 5,
+  "text_window_hours": 24,
+  "max_tweets_per_instance": 4,
+  "max_text_characters": 400,
+  "position_size": 1000.0,
+  "transaction_cost_rate": 0.0010,
+  "budget_fraction": 0.25,
+  "sampling_blocks": 1,
+  "sampling_salt": "tiny",
+  "label_type": "next_day_close_to_close_return",
+  "text_provenance": "as_of_anchor",
+  "selection_strategy": "configured"
+}

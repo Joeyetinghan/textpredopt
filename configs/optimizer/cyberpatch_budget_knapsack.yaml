@@ -1,0 +1,7 @@
+{
+  "optimizer": "budget_knapsack",
+  "optimizer_id": "budget_knapsack",
+  "budget_fraction": 0.1,
+  "cost_precision": 1000,
+  "coupling_key": "coupling_key"
+}

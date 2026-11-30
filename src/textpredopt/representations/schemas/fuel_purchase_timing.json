@@ -1,0 +1,46 @@
+{
+  "fields": [
+    {
+      "name": "evidence_timing",
+      "type": "categorical",
+      "levels": [
+        "none",
+        "background_only",
+        "event_timing_unspecified",
+        "recent_event",
+        "price_outlook"
+      ],
+      "definition": "Ignoring explicitly historical examples and general relationships when looking for events and outlooks, choose price_outlook when the text states an expectation about future gasoline or crude-oil prices, otherwise recent_event when it reports a development that is explicitly described as current or recent, otherwise event_timing_unspecified when it reports an event with no sign of how recent it is, including an event that carries only a calendar date, otherwise background_only when it has only historical or general material about gasoline or crude oil, and none when it has no such material."
+    },
+    {
+      "name": "crude_oil_price_direction",
+      "type": "signed_score",
+      "definition": "Score 1 when the text reports crude-oil prices rising, -1 when it reports them falling, and 0 when it reports no movement, only a price level, movements in both directions, or only history and general relationships."
+    },
+    {
+      "name": "supply_tightness",
+      "type": "signed_score",
+      "definition": "Score 1 when the text reports tighter petroleum supply (production cuts, refinery, pipeline or import disruptions, falling crude or gasoline inventories, shortages), -1 when it reports looser supply (higher output, restored operations, rising inventories, surpluses), and 0 when it reports neither, both, or only history and general relationships."
+    },
+    {
+      "name": "demand_strength",
+      "type": "signed_score",
+      "definition": "Score 1 when the text reports rising gasoline or oil demand, -1 when it reports falling demand, and 0 when it reports neither, both, or only history and general relationships."
+    },
+    {
+      "name": "stated_price_outlook",
+      "type": "signed_score",
+      "definition": "Excluding explicitly historical examples and general relationships, use the stated expectations about gasoline or crude-oil prices that mention soon or the coming weeks when there are any and otherwise the remaining stated expectations, then score 1 for a near-term rise, 0.5 for a rise at a later or unstated time, -1 for a near-term fall, -0.5 for a fall at a later or unstated time or for prices levelling off or stopping their rise, and 0 for no expectation or for selected expectations that point both ways."
+    },
+    {
+      "name": "price_shock_direction",
+      "type": "signed_score",
+      "definition": "For event reports or stated expectations, excluding historical examples, general relationships and price levels alone, score 1 for a crude-price spike or surge, a severe petroleum shortage or a major petroleum supply disruption, -1 for a crude-price crash or plunge, a petroleum supply glut or an unusually large crude or gasoline inventory build, and 0 when neither or both signs are present."
+    },
+    {
+      "name": "confidence",
+      "type": "confidence",
+      "definition": "Use 1 when the relevant event or outlook statements are explicit, 0.5 when their wording or attribution is ambiguous or qualifying evidence supports opposite signs within the same signed field, and 0 when the text contains only historical examples, general background or unrelated material."
+    }
+  ]
+}

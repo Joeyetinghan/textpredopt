@@ -1,0 +1,10 @@
+{
+  "name": "amazon_reviews_tiny_knapsack",
+  "dataset": "../dataset/amazon_reviews_replenishment_tiny.yaml",
+  "extractor": "../extractor/tfidf.yaml",
+  "predictor": "../predictor/quantile_torch.yaml",
+  "optimizer": "../optimizer/budget_knapsack.yaml",
+  "artifact_dir": "artifacts/amazon_reviews_tiny",
+  "evaluation_splits": ["test_id", "test_ood_style", "test_ood_regime"],
+  "seed": 13
+}

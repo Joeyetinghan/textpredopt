@@ -1,0 +1,5 @@
+{
+  "extractor": "structured_only",
+  "extractor_id": "structured_only",
+  "schema_version": "demandshift_inventory_v1"
+}

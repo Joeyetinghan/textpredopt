@@ -1,0 +1,17 @@
+{
+  "name": "amazon_assortment_rolling_multiseed",
+  "dataset": "../dataset/amazon_assortment_rolling.yaml",
+  "extractor": "../extractor/structured_only.yaml",
+  "extractors": [
+    "../extractor/structured_only.yaml",
+    "../extractor/amazon_llm_json_ollama_qwen25_3b.yaml",
+    "../extractor/shuffled_amazon_llm_json_ollama_qwen25_3b.yaml",
+    "../extractor/entity_date_probe_amazon_llm_json_ollama_qwen25_3b.yaml"
+  ],
+  "predictor": "../predictor/quantile_torch.yaml",
+  "optimizer": "../optimizer/mnl_assortment.yaml",
+  "artifact_dir": "artifacts/amazon_assortment_rolling",
+  "evaluation_splits": ["test_id"],
+  "seed": 13,
+  "refit_on_train_val": false
+}

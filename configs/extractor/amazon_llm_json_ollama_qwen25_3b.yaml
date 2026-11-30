@@ -1,0 +1,10 @@
+{
+  "extractor": "amazon_llm_json",
+  "extractor_id": "amazon_llm_json_ollama_qwen25_3b",
+  "schema_version": "amazon_reviews_v1",
+  "provider": "ollama",
+  "model": "qwen2.5:3b",
+  "temperature": 0.0,
+  "prompt_version": "v1",
+  "timeout_seconds": 300
+}

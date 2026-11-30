@@ -1,0 +1,150 @@
+{
+  "task_version": 1,
+  "methods": {
+    "notext": "structured_only",
+    "tfidf": "tfidf",
+    "granite": "embedding",
+    "embgemma": "embedding",
+    "pred": "extraction",
+    "dec": "extraction",
+    "direct": "direct"
+  },
+  "predictor_families": [
+    "linear",
+    "boosted"
+  ],
+  "paper_forecasts": {
+    "methods": {
+      "linear": [
+        "notext",
+        "tfidf",
+        "granite",
+        "embgemma",
+        "pred",
+        "dec"
+      ],
+      "boosted": [
+        "notext",
+        "tfidf",
+        "granite",
+        "embgemma",
+        "pred",
+        "dec"
+      ]
+    },
+    "seed": 0,
+    "predictor": {
+      "predictor_id": "binary_probability_timemmd_v2",
+      "feature_policy_id": null,
+      "feature_policy_task": null,
+      "feature_policy_version": null
+    },
+    "extractors": {
+      "notext": {
+        "schema_version": "demandshift_inventory_v1"
+      },
+      "tfidf": {
+        "extractor_id": "tfidf_fair_grid_timemmd",
+        "selection_profile": "fair_grid_v1"
+      }
+    }
+  },
+  "notext": {
+    "extractor": "structured_only",
+    "extractor_id": "structured_only",
+    "schema_version": "timemmd_energy_v1",
+    "model_classification": "structured_reference",
+    "candidate_budget": 6,
+    "candidate_axis": "predictor_l2_only"
+  },
+  "tfidf": {
+    "extractor": "tfidf",
+    "extractor_id": "tfidf_group1_timemmd_v1",
+    "schema_version": "timemmd_energy_v1",
+    "max_features": 1000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "selection_profile": "group1_fair_grid_v1",
+    "fair_grid": true,
+    "candidate_budget": 6,
+    "candidate_axis": "predictor_l2_only",
+    "model_classification": "conventional_sparse_text_encoder"
+  },
+  "predictor": {
+    "predictor": "numpy_binary_probability",
+    "predictor_id": "binary_probability_timemmd_feature_policy_v2",
+    "prediction_kind": "binary_probability",
+    "model_family": "numpy_binary_probability_v1",
+    "output_task": "timemmd_energy",
+    "output_policy": {
+      "policy_id": "shared_target_domain_v1",
+      "target_contract": "binary_event"
+    },
+    "learning_rate": 1.0,
+    "max_iter": 10000,
+    "gradient_tolerance": 1e-06,
+    "objective_tolerance": 1e-12,
+    "max_line_search": 50,
+    "max_memory": 100,
+    "max_function_evaluations": 200000,
+    "epsilon": 1e-12,
+    "l2_penalty": 0.0005,
+    "candidate_budget": 6,
+    "candidate_axis": "l2_penalty_only",
+    "candidate_grid": {
+      "l2_penalty": [
+        5e-06,
+        5e-05,
+        0.0005,
+        0.005,
+        0.05,
+        0.5
+      ],
+      "candidate_ids": [
+        "binary_probability_l2_5e-6",
+        "binary_probability_l2_5e-5",
+        "binary_probability_l2_5e-4",
+        "binary_probability_l2_5e-3",
+        "binary_probability_l2_5e-2",
+        "binary_probability_l2_5e-1"
+      ]
+    },
+    "interactions": false,
+    "selection": {
+      "enabled": true,
+      "criterion": "predictive",
+      "refit_on_train_val": false
+    },
+    "solver_profile": "scipy_lbfgsb_converged_v2",
+    "feature_policy_id": "task_eligible_feature_policy_v2",
+    "feature_policy_task": "timemmd_energy",
+    "feature_policy_version": "v2",
+    "refit_on_train_val": false
+  },
+  "optimizer": {
+    "optimizer": "threshold_act_wait",
+    "optimizer_id": "threshold_act_wait",
+    "threshold_override": null
+  },
+  "selection": {
+    "enabled": true,
+    "criterion": "predictive",
+    "refit_on_train_val": false,
+    "selection_splits": [
+      "train",
+      "val"
+    ],
+    "search_space": {
+      "l2_penalty": [
+        5e-06,
+        5e-05,
+        0.0005,
+        0.005,
+        0.05,
+        0.5
+      ]
+    }
+  }
+}

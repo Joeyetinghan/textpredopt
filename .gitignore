@@ -1,0 +1,33 @@
+# Python and tooling
+.pytest_cache/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.cache/
+.venv/
+.env
+.vscode/
+.DS_Store
+/logs/
+/tmp/
+
+# Staged corpora and local run output
+/data/
+/output/
+/runtime/
+
+# LaTeX build products
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+
+# Local benchmark outputs
+/artifacts/
+/results/
+/.phoenix.conf

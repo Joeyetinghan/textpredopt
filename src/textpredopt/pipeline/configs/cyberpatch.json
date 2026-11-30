@@ -1,0 +1,252 @@
+{
+  "task_version": 1,
+  "methods": {
+    "notext": "structured_only",
+    "tfidf": "tfidf",
+    "granite": "embedding",
+    "embgemma": "embedding",
+    "pred": "extraction",
+    "dec": "extraction",
+    "direct": "direct"
+  },
+  "predictor_families": [
+    "linear",
+    "boosted"
+  ],
+  "notext": {
+    "extractor": "structured_only",
+    "extractor_id": "structured_only",
+    "schema_version": "cyberactwait_v1",
+    "model_classification": "structured_reference",
+    "candidate_budget": 6,
+    "candidate_axis": "predictor_l2_only"
+  },
+  "tfidf": {
+    "extractor": "tfidf",
+    "extractor_id": "tfidf_group1_cyberpatch_v1",
+    "schema_version": "cyberactwait_v1",
+    "max_features": 1000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "selection_profile": "group1_fair_grid_v1",
+    "fair_grid": true,
+    "candidate_budget": 6,
+    "candidate_axis": "predictor_l2_only",
+    "model_classification": "conventional_sparse_text_encoder"
+  },
+  "predictor": {
+    "predictor": "numpy_binary_probability",
+    "predictor_id": "binary_probability_cyberpatch_feature_policy_v2",
+    "prediction_kind": "binary_probability",
+    "model_family": "numpy_binary_probability_v1",
+    "output_task": "cyberpatch",
+    "output_policy": {
+      "policy_id": "shared_target_domain_v1",
+      "target_contract": "binary_event"
+    },
+    "learning_rate": 1.0,
+    "max_iter": 10000,
+    "gradient_tolerance": 1e-06,
+    "objective_tolerance": 1e-12,
+    "max_line_search": 50,
+    "max_memory": 100,
+    "max_function_evaluations": 200000,
+    "epsilon": 1e-12,
+    "l2_penalty": 0.0005,
+    "candidate_budget": 6,
+    "candidate_axis": "l2_penalty_only",
+    "candidate_grid": {
+      "l2_penalty": [
+        5e-06,
+        5e-05,
+        0.0005,
+        0.005,
+        0.05,
+        0.5
+      ],
+      "candidate_ids": [
+        "binary_probability_l2_5e-6",
+        "binary_probability_l2_5e-5",
+        "binary_probability_l2_5e-4",
+        "binary_probability_l2_5e-3",
+        "binary_probability_l2_5e-2",
+        "binary_probability_l2_5e-1"
+      ]
+    },
+    "interactions": false,
+    "selection": {
+      "enabled": true,
+      "criterion": "predictive",
+      "refit_on_train_val": false
+    },
+    "solver_profile": "scipy_lbfgsb_converged_v2",
+    "feature_policy_id": "task_eligible_feature_policy_v2",
+    "feature_policy_version": "v2",
+    "feature_policy_task": "cyberpatch",
+    "refit_on_train_val": false
+  },
+  "optimizer": {
+    "optimizer": "budget_knapsack",
+    "optimizer_id": "budget_knapsack",
+    "budget_fraction": 0.1,
+    "cost_precision": 1000,
+    "coupling_key": "coupling_key"
+  },
+  "selection": {
+    "enabled": true,
+    "criterion": "predictive",
+    "refit_on_train_val": false,
+    "selection_splits": [
+      "train",
+      "val"
+    ],
+    "search_space": {
+      "l2_penalty": [
+        5e-06,
+        5e-05,
+        0.0005,
+        0.005,
+        0.05,
+        0.5
+      ]
+    }
+  },
+  "monthly_fit_seed": 0,
+  "monthly_predictor": {
+    "predictor": "numpy_binary_probability",
+    "predictor_id": "binary_probability_cyberpatch_v3_capacity",
+    "supersedes_for_v3": "binary_probability_cyberpatch_v2 (unchanged)",
+    "prediction_kind": "binary_probability",
+    "model_family": "numpy_binary_probability_v1",
+    "output_task": "cyberpatch",
+    "output_policy": {
+      "policy_id": "shared_target_domain_v1",
+      "target_contract": "binary_event"
+    },
+    "learning_rate": 1.0,
+    "max_iter": 10000,
+    "gradient_tolerance": 1e-06,
+    "objective_tolerance": 1e-12,
+    "max_line_search": 50,
+    "max_memory": 100,
+    "max_function_evaluations": 200000,
+    "epsilon": 1e-12,
+    "l2_penalty": 0.0005,
+    "candidate_budget": 6,
+    "candidate_axis": "l2_penalty_only",
+    "candidate_grid": {
+      "l2_penalty": [
+        5e-06,
+        5e-05,
+        0.0005,
+        0.005,
+        0.05,
+        0.5
+      ],
+      "candidate_ids": [
+        "binary_probability_l2_5e-6",
+        "binary_probability_l2_5e-5",
+        "binary_probability_l2_5e-4",
+        "binary_probability_l2_5e-3",
+        "binary_probability_l2_5e-2",
+        "binary_probability_l2_5e-1"
+      ]
+    },
+    "interactions": false,
+    "selection": {
+      "enabled": true,
+      "criterion": "predictive",
+      "prediction_metric": "pooled_out_of_fold_brier",
+      "forward_folds": {
+        "fold_month_indices_in_fit_window": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "train_rule": "fold month j trains on window indices at most idx(j) - 6, at least 3 months",
+        "label_maturity_rule": "month_end(i) + 180 days on or before month_end(predicted month)"
+      },
+      "tie_break": "first_candidate",
+      "test_labels_used": false,
+      "refit_on_train_val": false
+    },
+    "fit_window": {
+      "months": "T-18 .. T-6 (13 months)",
+      "final_train_months": "first 12 of the 13 (indices 0 to 11)",
+      "validation_month": "T-6 (index 12)"
+    },
+    "calibration": {
+      "policy_id": "platt_forward_oof_v1",
+      "method": "regularized sigmoid, sigmoid(a * logit(raw) + b), Newton with backtracking",
+      "slope_penalty": "0.5 * 10 * (a - 1)^2, intercept unpenalized",
+      "fit_data": "forward out-of-fold predictions of the selected candidate inside the origin's fit window",
+      "natural_prevalence": true,
+      "logit_clip": 1e-06,
+      "min_positives": 5,
+      "min_negatives": 5,
+      "max_slope": 10.0,
+      "fallback": "uncalibrated raw probabilities when positives or negatives are below the minimum, the fit does not converge, or the slope is outside (0, 10]",
+      "same_for_all_arms": true,
+      "frozen_before_test_scoring": true,
+      "raw_versus_calibrated_chosen_by_test_regret": false,
+      "reported": [
+        "brier",
+        "log_loss",
+        "reliability_bins",
+        "calibration_slope_intercept",
+        "fallback_status"
+      ]
+    },
+    "solver_profile": "scipy_lbfgsb_converged_v2"
+  },
+  "monthly_optimizer": {
+    "optimizer": "capacity_knapsack",
+    "optimizer_id": "capacity_knapsack_v3_amendment",
+    "budget_fraction": 0.01,
+    "sensitivity_fractions": [
+      0.005,
+      0.02
+    ],
+    "cost_precision": 1000,
+    "max_dp_cells": 50400000,
+    "random_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "baselines": [
+      "random_under_budget",
+      "cvss_ranked",
+      "constant_probability"
+    ],
+    "constant_probability": 0.5,
+    "cvss_missing_rule": "observed scores first by score descending then item id; missing scores last by item id; missing_cvss flag carried",
+    "regret_clamp": {
+      "raise_below": -1e-09,
+      "clamp_to": 0.0
+    },
+    "wait_cost": 0.0,
+    "tie_rule": "exact max, least spend, earlier sorted item id; no tolerance"
+  }
+}

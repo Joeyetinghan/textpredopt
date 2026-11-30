@@ -1,0 +1,87 @@
+name: tests and conformance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+          python -m pip install pytest build
+
+      - name: Tests
+        run: python -m pytest tests -q
+
+      # Ordinary CI runs only what a clean checkout can verify: the conformance checks that
+      # run on committed fixtures. Full admission needs staged inputs and generated evidence
+      # (multiseed reports, extraction caches), so run it locally as docs/CONFORMANCE.md describes.
+      - name: Conformance checks on committed fixtures
+        run: |
+          set -euo pipefail
+          python -m textpredopt.harness list
+          python -m pytest -q tests/test_conformance.py tests/test_knapsack_conformance.py \
+            tests/test_mnl_conformance.py tests/test_portfolio_conformance.py
+
+      - name: Registry hashes are current
+        run: |
+          python -m textpredopt.harness registry --update-hashes
+          git diff --exit-code -- configs/textpredopt-core-0.1.0.yaml || {
+            echo "Registry hashes are stale. Run: python -m textpredopt.harness registry --update-hashes"
+            exit 1
+          }
+
+      - name: Repo hygiene
+        run: |
+          set -euo pipefail
+          ! git grep -nI -E '[/]Users[/]|(^|[^[:alnum:]_.])[/]home[/][a-z]|[/]private[/]tmp' -- . ':!*.yml' \
+            || { echo "absolute or personal paths found; use \${TEXTPREDOPT_DATA}"; exit 1; }
+          test -f LICENSE && test -f .github/CONTRIBUTING.md && test -f README.md
+          # Check that the standalone extractor configs render.
+          python scripts/render_prompts.py --check
+          python scripts/check_release_references.py
+
+      - name: Build and verify distributions outside the checkout
+        run: |
+          set -euo pipefail
+          release_check_dir=$(mktemp -d "$RUNNER_TEMP/textpredopt-release.XXXXXX")
+          python -m build --outdir "$release_check_dir/dist"
+          python scripts/check_release_archives.py "$release_check_dir/dist"
+          python -m venv "$release_check_dir/venv"
+          "$release_check_dir/venv/bin/python" -m pip install "$release_check_dir"/dist/*.whl
+          registry_path="$GITHUB_WORKSPACE/configs/textpredopt-core-0.1.0.yaml"
+          test -f "$registry_path"
+          cd "$release_check_dir"
+          unset PYTHONPATH
+          export PYTHONNOUSERSITE=1
+          "$release_check_dir/venv/bin/python" -m pip check
+          "$release_check_dir/venv/bin/python" - <<'PY'
+          import importlib
+          import sys
+          from pathlib import Path
+          for name in (
+              "textpredopt.harness.evaluation_evidence",
+              "textpredopt.adapters.amazon_reviews",
+              "textpredopt.pipeline.evaluate",
+          ):
+              module = importlib.import_module(name)
+              assert Path(module.__file__).resolve().is_relative_to(Path(sys.prefix).resolve()), name
+          PY
+          "$release_check_dir/venv/bin/textpredopt-harness" --help
+          "$release_check_dir/venv/bin/textpredopt-harness" --registry "$registry_path" list
+          "$release_check_dir/venv/bin/python" -m textpredopt.pipeline --help

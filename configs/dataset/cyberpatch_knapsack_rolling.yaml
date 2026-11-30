@@ -1,0 +1,23 @@
+{
+  "provider": "materialized_instances",
+  "dataset_id": "cyberpatch_knapsack_rolling",
+  "instances_dir": "${TEXTPREDOPT_DATA}/cyberpatch/cyberpatch_knapsack_rolling/s{seed}/instances",
+  "source_manifest": "${TEXTPREDOPT_DATA}/cyberpatch/cyberpatch_knapsack_rolling/s{seed}/manifest.json",
+  "split_semantics": {
+    "train": "train",
+    "val": "validation",
+    "test_id": "test_future",
+    "test_ood_style": "test_future",
+    "test_ood_regime": "test_future"
+  },
+  "label_type": "kev_within_horizon",
+  "horizon_days": 180,
+  "text_provenance": "anchor_reconstructed",
+  "selection_strategy": "rolling_origins",
+  "rolling_origins": 10,
+  "rolling_seed_start": 13,
+  "rolling_train_window_months": 12,
+  "rolling_validation_window_months": 1,
+  "minimum_decision_events_per_origin": 512,
+  "budget_fraction": 0.10
+}

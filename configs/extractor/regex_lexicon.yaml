@@ -1,0 +1,5 @@
+{
+  "extractor": "regex_lexicon",
+  "extractor_id": "regex_lexicon",
+  "schema_version": "demandshift_inventory_v1"
+}

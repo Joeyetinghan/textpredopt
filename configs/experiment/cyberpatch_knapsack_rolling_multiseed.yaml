@@ -1,0 +1,17 @@
+{
+  "name": "cyberpatch_knapsack_rolling_multiseed",
+  "dataset": "../dataset/cyberpatch_knapsack_rolling.yaml",
+  "extractor": "../extractor/structured_only.yaml",
+  "extractors": [
+    "../extractor/structured_only.yaml",
+    "../extractor/cyber_llm_json_ollama_qwen25_3b.yaml",
+    "../extractor/shuffled_cyber_llm_json_ollama_qwen25_3b.yaml",
+    "../extractor/entity_date_probe_cyber_llm_json_ollama_qwen25_3b.yaml"
+  ],
+  "predictor": "../predictor/quantile_torch.yaml",
+  "optimizer": "../optimizer/cyberpatch_budget_knapsack.yaml",
+  "artifact_dir": "artifacts/cyberpatch_knapsack_rolling",
+  "evaluation_splits": ["test_id"],
+  "seed": 13,
+  "refit_on_train_val": false
+}

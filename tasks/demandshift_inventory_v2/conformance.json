@@ -1,0 +1,135 @@
+{
+  "schema_version": "textpredopt_conformance_v1",
+  "temporal": false,
+  "decision_maker": {
+    "justification": "A retail inventory planner remains accountable for allocating a shared replenishment budget across SKUs when narrative market intelligence shifts demand; the benchmark measures decision support for that planner, not an autonomous replenishment mandate.",
+    "citation": "Cachon and Terwiesch, Matching Supply with Demand, 4th ed., McGraw-Hill, 2019, ISBN 9781260084617."
+  },
+  "evaluation_mass": {
+    "kind": "seeds",
+    "minimum_decision_events_per_origin": 16
+  },
+  "non_degenerate_decision": {
+    "evaluation_seeds": [
+      0
+    ],
+    "split": "test_id",
+    "oracle_scenario_count": 200,
+    "trivial_policies": [
+      "zero_order",
+      "equal_capacity"
+    ]
+  },
+  "evaluation": {
+    "multiseed_report": "artifacts/validation_multiseed_v2_llm/multiseed_report.json",
+    "evaluated_arm": "tfidf",
+    "split": "test_id",
+    "trivial_policies": [
+      "zero_order",
+      "equal_capacity"
+    ],
+    "source_baselines": []
+  },
+  "feature_provenance": {
+    "evaluated_extractor": "configs/extractor/tfidf.yaml",
+    "interactions": true,
+    "features": [
+      {
+        "prefix": "context.region=",
+        "timing": "as_of_anchor"
+      },
+      {
+        "feature": "context.season_week",
+        "timing": "as_of_anchor"
+      },
+      {
+        "feature": "sku.base_demand",
+        "timing": "as_of_anchor"
+      },
+      {
+        "prefix": "sku.category=",
+        "timing": "as_of_anchor"
+      },
+      {
+        "feature": "sku.lagged_sales_mean",
+        "timing": "as_of_anchor"
+      },
+      {
+        "feature": "sku.lagged_sales_std",
+        "timing": "as_of_anchor"
+      },
+      {
+        "feature": "sku.margin",
+        "timing": "as_of_anchor"
+      },
+      {
+        "feature": "sku.price",
+        "timing": "as_of_anchor"
+      },
+      {
+        "feature": "sku.promo_flag",
+        "timing": "as_of_anchor"
+      },
+      {
+        "prefix": "sku.region_bucket=",
+        "timing": "as_of_anchor"
+      },
+      {
+        "feature": "sku.season_week",
+        "timing": "as_of_anchor"
+      },
+      {
+        "prefix": "sku.sku_id=",
+        "timing": "as_of_anchor"
+      },
+      {
+        "feature": "sku.store_index",
+        "timing": "as_of_anchor"
+      },
+      {
+        "feature": "sku.unit_cost",
+        "timing": "as_of_anchor"
+      },
+      {
+        "prefix": "extract::tfidf::",
+        "timing": "as_of_anchor"
+      }
+    ]
+  },
+  "split_integrity": {},
+  "oracle_ceiling": {
+    "evaluation_seeds": [
+      0
+    ],
+    "split": "test_id",
+    "scenario_counts": [
+      50,
+      200,
+      1000
+    ],
+    "target_scenario_count": 200,
+    "relative_convergence_tolerance": 0.01,
+    "negative_regret_diagnostic_arms": [
+      "structured_only",
+      "tfidf",
+      "regex_lexicon",
+      "shuffled_tfidf",
+      "oracle_semantic"
+    ]
+  },
+  "seed_independence": {
+    "split": "test_id",
+    "minimum_distinct_instance_fraction": 0.99
+  },
+  "effective_text_sample_size": {
+    "split": "train",
+    "tuned_regularization_path": {
+      "parameter": "l2_penalty",
+      "values": [
+        5e-05,
+        0.0005,
+        0.005
+      ]
+    }
+  }
+}

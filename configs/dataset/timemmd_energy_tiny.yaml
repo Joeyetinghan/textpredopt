@@ -1,0 +1,30 @@
+{
+  "provider": "timemmd_energy",
+  "dataset_id": "timemmd_energy_tiny",
+  "prices_path": "tests/fixtures/timemmd/numerical/Energy/Energy.csv",
+  "report_path": "tests/fixtures/timemmd/textual/Energy/Energy_report.csv",
+  "search_path": "tests/fixtures/timemmd/textual/Energy/Energy_search.csv",
+  "split_sizes": {
+    "train": 8,
+    "val": 2,
+    "test_id": 2,
+    "test_ood_style": 2,
+    "test_ood_regime": 2
+  },
+  "split_semantics": {
+    "train": "train",
+    "val": "validation",
+    "test_id": "test_id",
+    "test_ood_style": "test_id",
+    "test_ood_regime": "test_future"
+  },
+  "label_type": "weekly_price_rise_above_holding_cost",
+  "label_observation_date": "2012-04-30",
+  "lookback_weeks": 3,
+  "max_lookahead_days": 7,
+  "holding_cost_rate": 0.005,
+  "consumption_units": 1000.0,
+  "residual_loss_fraction": 0.05,
+  "storage_budget_fraction": 0.30,
+  "text_provenance": "as_of_declared_window"
+}

@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "textpredopt"
+version = "0.1.0"
+description = "A testbed for LLM predict-then-optimize with textual information."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+]
+requires-python = ">=3.11"
+dependencies = [
+  "cvxpy>=1.6,<2",
+  "numpy>=1.24",
+  "scipy>=1.13,<2",
+  "jsonschema>=4.17,<5",
+  "ollama>=0.6",
+  "cryptography>=41",
+]
+
+[project.optional-dependencies]
+paper = ["matplotlib>=3.8.4"]
+local-embeddings = [
+  "torch>=2.0",
+  "transformers>=4.27",
+  "tokenizers>=0.13.2",
+]
+boosted = [
+  "numpy<2",
+  "scikit-learn>=1.3,<1.4",
+]
+paper-embeddings = [
+  "sentence-transformers>=3.1.1",
+  "torch>=2.6",
+  "transformers>=4.57.1",
+]
+openai-batch = [
+  "openai>=1.66.5",
+]
+dev = [
+  "pytest",
+  "build",
+]
+
+[project.scripts]
+textpredopt-harness = "textpredopt.harness.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["textpredopt", "textpredopt.*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+markers = [
+    "network: calls a live public API; set TEXTPREDOPT_NETWORK_TESTS=1 to run it",
+    "quick: hermetic CPU test in the contributor suite; run with pytest -m quick",
+]
+
+[tool.setuptools.package-data]
+"textpredopt.pipeline" = ["configs/*.json"]
+"textpredopt.representations" = ["schemas/*.json"]

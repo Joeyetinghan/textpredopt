@@ -1,0 +1,115 @@
+{
+  "provider": "stocknet_portfolio",
+  "dataset_id": "stocknet_portfolio_rolling",
+  "price_dir": "${TEXTPREDOPT_DATA}/stocknet/price/raw",
+  "tweet_dir": "${TEXTPREDOPT_DATA}/stocknet/tweet/raw",
+  "split_semantics": {
+    "train": "train",
+    "val": "validation",
+    "test_id": "test_future",
+    "test_ood_style": "test_future",
+    "test_ood_regime": "test_future"
+  },
+  "tickers": [
+    "AAPL",
+    "ABBV",
+    "AMGN",
+    "BAC",
+    "CVX",
+    "DIS",
+    "INTC",
+    "JNJ",
+    "JPM",
+    "MRK",
+    "MSFT",
+    "ORCL",
+    "PFE",
+    "XOM"
+  ],
+  "ticker_lexicon": {
+    "AAPL": [
+      "Apple",
+      "Apple Inc."
+    ],
+    "ABBV": [
+      "AbbVie",
+      "AbbVie Inc."
+    ],
+    "AMGN": [
+      "Amgen",
+      "Amgen Inc."
+    ],
+    "BAC": [
+      "Bank of America",
+      "Bank of America Corporation"
+    ],
+    "CVX": [
+      "Chevron",
+      "Chevron Corporation"
+    ],
+    "DIS": [
+      "Disney",
+      "Walt Disney",
+      "Walt Disney Company"
+    ],
+    "INTC": [
+      "Intel",
+      "Intel Corporation"
+    ],
+    "JNJ": [
+      "Johnson & Johnson"
+    ],
+    "JPM": [
+      "JPMorgan",
+      "JPMorgan Chase",
+      "JP Morgan Chase"
+    ],
+    "MRK": [
+      "Merck",
+      "Merck & Co."
+    ],
+    "MSFT": [
+      "Microsoft",
+      "Microsoft Corporation"
+    ],
+    "ORCL": [
+      "Oracle",
+      "Oracle Corporation"
+    ],
+    "PFE": [
+      "Pfizer",
+      "Pfizer Inc."
+    ],
+    "XOM": [
+      "Exxon",
+      "Exxon Mobil",
+      "ExxonMobil"
+    ]
+  },
+  "holdout_sector": "",
+  "min_target_date": "2014-01-01",
+  "train_end_date": "2015-07-31",
+  "val_end_date": "2015-09-30",
+  "label_observation_date": "2016-01-01",
+  "enable_regime_split": false,
+  "lookback_days": 20,
+  "text_window_hours": 24,
+  "max_tweets_per_instance": 20,
+  "max_text_characters": 3000,
+  "portfolio_formulation": "continuous_mean_variance",
+  "cash_rate_daily": 0.0001,
+  "risk_aversion": 5.0,
+  "position_limit": 0.20,
+  "turnover_cost": 0.0010,
+  "covariance_lookback_days": 60,
+  "covariance_ridge": 1e-8,
+  "sampling_blocks": 1,
+  "sampling_salt": "rolling-v1",
+  "rolling_origins": 10,
+  "rolling_seed_start": 13,
+  "rolling_train_trading_days": 20,
+  "rolling_validation_trading_days": 5,
+  "label_type": "next_day_excess_return",
+  "text_provenance": "as_of_anchor",
+  "selection_strategy": "rolling_origins"
+}

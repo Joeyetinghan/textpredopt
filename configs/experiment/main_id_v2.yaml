@@ -1,0 +1,10 @@
+{
+  "name": "main_id_v2",
+  "dataset": "../dataset/demandshift_inventory_v2.yaml",
+  "extractor": "../extractor/structured_only.yaml",
+  "predictor": "../predictor/quantile_torch.yaml",
+  "optimizer": "../optimizer/newsvendor_saa.yaml",
+  "artifact_dir": "artifacts",
+  "evaluation_splits": ["test_id"],
+  "seed": 7
+}

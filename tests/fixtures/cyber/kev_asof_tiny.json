@@ -1,0 +1,28 @@
+{
+  "title": "CISA Catalog of Known Exploited Vulnerabilities",
+  "catalogVersion": "2024.12.31",
+  "dateReleased": "2024-12-31T00:00:00.000Z",
+  "count": 2,
+  "vulnerabilities": [
+    {
+      "cveID": "CVE-0000-20240001",
+      "dateAdded": "2024-03-18",
+      "vendorProject": "Acme",
+      "product": "Gateway",
+      "vulnerabilityName": "Acme Gateway Authentication Bypass",
+      "shortDescription": "Authentication bypass.",
+      "requiredAction": "Apply updates.",
+      "dueDate": "2024-04-08"
+    },
+    {
+      "cveID": "CVE-0000-20240008",
+      "dateAdded": "2024-02-01",
+      "vendorProject": "Helios",
+      "product": "Mail Relay",
+      "vulnerabilityName": "Helios Mail Relay Deserialization",
+      "shortDescription": "Deserialization flaw.",
+      "requiredAction": "Apply updates.",
+      "dueDate": "2024-02-22"
+    }
+  ]
+}

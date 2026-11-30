@@ -1,0 +1,20 @@
+{
+  "provider": "materialized_instances",
+  "dataset_id": "amazon_assortment_rolling",
+  "instances_dir": "${TEXTPREDOPT_DATA}/amazon_assortment_rolling/s{seed}/instances",
+  "source_manifest": "${TEXTPREDOPT_DATA}/amazon_assortment_rolling/s{seed}/manifest.json",
+  "split_semantics": {
+    "train": "train",
+    "val": "validation",
+    "test_id": "test_future",
+    "test_ood_style": "test_future",
+    "test_ood_regime": "test_future"
+  },
+  "label_type": "verified_review_count_next_quarter",
+  "label_observation_date": "2023-04-01",
+  "assortment_formulation": "mnl",
+  "rolling_origins": 10,
+  "rolling_first_origin_quarter": "2018Q1",
+  "rolling_seed_start": 13,
+  "selection_strategy": "rolling_origins"
+}

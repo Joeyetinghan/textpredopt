@@ -1,0 +1,5 @@
+{
+  "optimizer": "threshold_act_wait",
+  "optimizer_id": "threshold_act_wait",
+  "threshold_override": null
+}

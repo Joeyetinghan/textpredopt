@@ -1,0 +1,93 @@
+{
+  "schema_version": "textpredopt_conformance_v1",
+  "temporal": true,
+  "decision_maker": {
+    "justification": "A security operations team lead running enterprise vulnerability remediation must decide, once a month, which newly published CVEs to patch now under one shared remediation budget, using each CVE's public description, CVSS severity, CWE class, and EPSS score as they stood at publication. CISA Binding Operational Directive 22-01, Reducing the Significant Risk of Known Exploited Vulnerabilities (2021), requires federal civilian agencies to remediate catalogued vulnerabilities within fixed deadlines. The label comes from the KEV catalogue’s `dateAdded` field. NIST Special Publication 800-40 Revision 4, Guide to Enterprise Patch Management Planning (2022), documents that patch management operates under limited remediation capacity and must prioritize among competing vulnerabilities, which is the source of the shared monthly budget framing. The cost model, budget fraction, and horizon are declared modelling choices in the task datasheet.",
+    "citation": "Cybersecurity and Infrastructure Security Agency, Binding Operational Directive 22-01, Reducing the Significant Risk of Known Exploited Vulnerabilities, 2021, https://www.cisa.gov/news-events/directives/bod-22-01-reducing-significant-risk-known-exploited-vulnerabilities; Murugiah Souppaya, Karen Scarfone, and Vincent Sritapan, Guide to Enterprise Patch Management Planning: Preventive Maintenance for Technology, NIST Special Publication 800-40 Revision 4, 2022."
+  },
+  "evaluation_mass": {
+    "kind": "rolling_origins",
+    "minimum_decision_events_per_origin": 1,
+    "decision_event_key": "optimization_metadata.coupling_key"
+  },
+  "non_degenerate_decision": {
+    "evaluation_seeds": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
+    "split": "test_id",
+    "oracle_scenario_count": null,
+    "trivial_policies": [
+      "always_wait",
+      "always_act",
+      "random_under_budget"
+    ]
+  },
+  "evaluation": {
+    "multiseed_report": "artifacts/cyberpatch_knapsack_rolling/multiseed_report.json",
+    "evaluated_arm": "cyber_llm_json_ollama_qwen25_3b",
+    "split": "test_id",
+    "trivial_policies": [
+      "always_wait",
+      "always_act",
+      "random_under_budget"
+    ],
+    "source_baselines": []
+  },
+  "feature_provenance": {
+    "evaluated_extractor": "configs/extractor/cyber_llm_json_ollama_qwen25_3b.yaml",
+    "interactions": true,
+    "features": [
+      {"feature": "context.horizon_days", "timing": "as_of_anchor"},
+      {"prefix": "context.label_type=", "timing": "as_of_anchor"},
+      {"prefix": "context.task_type=", "timing": "as_of_anchor"},
+      {"prefix": "extract::", "timing": "as_of_anchor", "source": "the CVE's NVD English description as it stood at that CVE's own publication anchor, reconstructed by replaying NVD's change history forward to the publication timestamp"},
+      {"feature": "sku.cvss_base_score", "timing": "as_of_anchor"},
+      {"prefix": "sku.cvss_attack_complexity=", "timing": "as_of_anchor"},
+      {"prefix": "sku.cvss_attack_vector=", "timing": "as_of_anchor"},
+      {"prefix": "sku.cvss_privileges_required=", "timing": "as_of_anchor"},
+      {"prefix": "sku.cvss_user_interaction=", "timing": "as_of_anchor"},
+      {"prefix": "sku.cwe_id=", "timing": "as_of_anchor"},
+      {"feature": "sku.epss_at_anchor", "timing": "as_of_anchor"},
+      {"prefix": "sku.epss_feature_date=", "timing": "as_of_anchor"},
+      {"feature": "sku.epss_percentile_at_anchor", "timing": "as_of_anchor"},
+      {"feature": "sku.has_cwe", "timing": "as_of_anchor"},
+      {"feature": "sku.missing_cvss", "timing": "as_of_anchor"},
+      {"feature": "sku.missing_epss", "timing": "as_of_anchor"},
+      {"feature": "sku.published_age_days", "timing": "as_of_anchor"},
+      {"prefix": "sku.sku_id=", "timing": "as_of_anchor"}
+    ]
+  },
+  "split_integrity": {
+    "ordered_splits": ["train", "val", "test_id"],
+    "anchor_date_feature": "optimization_metadata.anchor_date"
+  },
+  "oracle_ceiling": {
+    "evaluation_seeds": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
+    "split": "test_id",
+    "feasibility_tolerance": 1e-6,
+    "objective_tolerance": 1e-6,
+    "negative_regret_diagnostic_arms": [
+      "structured_only",
+      "cyber_llm_json_ollama_qwen25_3b",
+      "shuffled_cyber_llm_json_ollama_qwen25_3b",
+      "entity_date_probe_cyber_llm_json_ollama_qwen25_3b"
+    ]
+  },
+  "effective_text_sample_size": {
+    "split": "train",
+    "tuned_regularization_path": {
+      "parameter": "l2_penalty",
+      "values": [5e-5, 5e-4, 5e-3]
+    }
+  },
+  "seed_independence": {
+    "split": "test_id",
+    "minimum_distinct_instance_fraction": 1.0
+  },
+  "pretraining_leakage": {
+    "probe_arm": "entity_date_probe_cyber_llm_json_ollama_qwen25_3b",
+    "reference_arm": "structured_only",
+    "corpus_period": "2023-12-01/2026-03-04",
+    "extractor_cutoffs": {
+      "qwen2.5:3b": "2023-12"
+    }
+  }
+}

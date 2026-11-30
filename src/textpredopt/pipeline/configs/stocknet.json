@@ -1,0 +1,164 @@
+{
+  "task_version": 1,
+  "methods": {
+    "notext": "structured_only",
+    "tfidf": "tfidf",
+    "granite": "embedding",
+    "embgemma": "embedding",
+    "pred": "extraction",
+    "dec": "extraction",
+    "direct": "direct"
+  },
+  "predictor_families": [
+    "linear",
+    "boosted"
+  ],
+  "notext": {
+    "extractor": "structured_only",
+    "extractor_id": "structured_only",
+    "schema_version": "stocknet_portfolio_continuous_v1",
+    "model_classification": "structured_reference",
+    "candidate_budget": 6,
+    "candidate_axis": "predictor_l2_only"
+  },
+  "tfidf": {
+    "extractor": "tfidf",
+    "extractor_id": "tfidf_group1_stocknet_v1",
+    "schema_version": "stocknet_portfolio_continuous_v1",
+    "max_features": 1000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "selection_profile": "group1_fair_grid_v1",
+    "fair_grid": true,
+    "candidate_budget": 6,
+    "candidate_axis": "predictor_l2_only",
+    "model_classification": "conventional_sparse_text_encoder"
+  },
+  "predictor": {
+    "predictor": "quantile_linear_auto",
+    "predictor_id": "group1_quantile_linear_stocknet_v1",
+    "model_family": "numpy_quantile_linear_v1",
+    "model_classification": "conventional_linear_predictor",
+    "output_task": "stocknet_portfolio",
+    "output_policy": {
+      "policy_id": "shared_target_domain_v1",
+      "target_contract": "next_day_excess_return",
+      "cash_rate_daily": 0.0001
+    },
+    "backend": "numpy",
+    "log_target": false,
+    "signed_target": true,
+    "interactions": false,
+    "quantiles": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "learning_rate": 0.05,
+    "epochs": 400,
+    "l2_penalty": 0.0005,
+    "candidate_budget": 6,
+    "candidate_axis": "l2_penalty_only",
+    "candidate_grid": {
+      "l2_penalty": [
+        5e-06,
+        5e-05,
+        0.0005,
+        0.005,
+        0.05,
+        0.5
+      ],
+      "log_target": [
+        false
+      ],
+      "signed_target": [
+        true
+      ],
+      "candidate_ids": [
+        "quantile_l2_5e-6_log_false",
+        "quantile_l2_5e-5_log_false",
+        "quantile_l2_5e-4_log_false",
+        "quantile_l2_5e-3_log_false",
+        "quantile_l2_5e-2_log_false",
+        "quantile_l2_5e-1_log_false"
+      ],
+      "candidate_signatures": [
+        {
+          "candidate_id": "quantile_l2_5e-6_log_false",
+          "l2_penalty": 5e-06,
+          "log_target": false,
+          "signed_target": true
+        },
+        {
+          "candidate_id": "quantile_l2_5e-5_log_false",
+          "l2_penalty": 5e-05,
+          "log_target": false,
+          "signed_target": true
+        },
+        {
+          "candidate_id": "quantile_l2_5e-4_log_false",
+          "l2_penalty": 0.0005,
+          "log_target": false,
+          "signed_target": true
+        },
+        {
+          "candidate_id": "quantile_l2_5e-3_log_false",
+          "l2_penalty": 0.005,
+          "log_target": false,
+          "signed_target": true
+        },
+        {
+          "candidate_id": "quantile_l2_5e-2_log_false",
+          "l2_penalty": 0.05,
+          "log_target": false,
+          "signed_target": true
+        },
+        {
+          "candidate_id": "quantile_l2_5e-1_log_false",
+          "l2_penalty": 0.5,
+          "log_target": false,
+          "signed_target": true
+        }
+      ]
+    },
+    "selection": {
+      "enabled": true,
+      "criterion": "predictive",
+      "refit_on_train_val": false
+    },
+    "schema_version": "stocknet_portfolio_continuous_v1"
+  },
+  "optimizer": {
+    "optimizer": "mean_variance_portfolio",
+    "optimizer_id": "stocknet_mean_variance_cvxpy",
+    "coupling_key": "coupling_key",
+    "risk_aversion": 5.0,
+    "position_limit": 0.2,
+    "turnover_cost": 0.001,
+    "solver": "CLARABEL"
+  },
+  "selection": {
+    "enabled": true,
+    "criterion": "predictive",
+    "refit_on_train_val": false,
+    "selection_splits": [
+      "train",
+      "val"
+    ],
+    "search_space": {
+      "l2_penalty": [
+        5e-06,
+        5e-05,
+        0.0005,
+        0.005,
+        0.05,
+        0.5
+      ],
+      "log_target": [
+        false
+      ]
+    }
+  }
+}

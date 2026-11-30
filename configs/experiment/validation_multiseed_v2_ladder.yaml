@@ -1,0 +1,24 @@
+{
+  "name": "validation_multiseed_v2_ladder",
+  "dataset": "../dataset/demandshift_inventory_v2.yaml",
+  "extractor": "../extractor/structured_only.yaml",
+  "extractors": [
+    "../extractor/structured_only.yaml",
+    "../extractor/tfidf.yaml",
+    "../extractor/regex_lexicon.yaml",
+    "../extractor/shuffled_text.yaml",
+    "../extractor/oracle_semantic.yaml",
+    "../extractor/llm_json_ollama_qwen25_3b.yaml",
+    "../extractor/shuffled_llm_json_ollama_qwen25_3b.yaml",
+    "../extractor/llm_json_ollama_llama31_8b.yaml",
+    "../extractor/shuffled_llm_json_ollama_llama31_8b.yaml"
+  ],
+  "predictor": "../predictor/quantile_torch.yaml",
+  "optimizer": "../optimizer/newsvendor_saa.yaml",
+  "artifact_dir": "artifacts/validation_multiseed_v2_ladder",
+  "evaluation_splits": [
+    "test_id"
+  ],
+  "seed": 7,
+  "refit_on_train_val": false
+}

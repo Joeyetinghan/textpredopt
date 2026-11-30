@@ -1,0 +1,229 @@
+{
+  "candidate": {
+    "demonstrations": false,
+    "max_examples": 0,
+    "prompt_mode": "prediction_only",
+    "prompt_setting_id": "evidence_neutral_v1",
+    "prompt_version": "evidence_neutral_v1",
+    "temperature": 0.0
+  },
+  "expected": {
+    "cache_key": "f1b84918cbbd645df5ea7fa1faba179f6b4c8d53431f1f0fcc4319006db77e58",
+    "input_sha256": "b53515e8ea0a88de3a1a06dbbd13ca180df19ac9a741d0c15e269f4157dd367f",
+    "prompt_sha256": "aa6cf8a62ed3848970a5496c48d1e1d8e01c018c2dd3390c0af5e3f475d9f880",
+    "prompt_template_sha256": "64ad338d2c11931f2a8ea24718b3ed8d6f26ecd521b1ca8c530b78a33130c91b",
+    "schema_sha256": "cbcf67d7160f346ea1a2ebe856188800db9c9d660e50b653d29f277f56f0571c",
+    "cache_key_decision_context_v1": "f1b84918cbbd645df5ea7fa1faba179f6b4c8d53431f1f0fcc4319006db77e58",
+    "cache_key_decision_context_v2": "d7f73367e823fc628cef28d3dd6c4bcc77a2344eb48da6ec2ccd0aa87bec8029",
+    "decision_context_version": "decision_context_v2"
+  },
+  "instance": {
+    "instance_id": "demandshift_inventory_v2-val-0000",
+    "optimization_metadata": {
+      "capacity": 202.16574318238318,
+      "sku_params": [
+        {
+          "salvage_value": 1.0418567232894336,
+          "sell_price": 9.895304877523893,
+          "unit_cost": 5.78809290716352
+        },
+        {
+          "salvage_value": 0.8116052642419469,
+          "sell_price": 10.563531246053541,
+          "unit_cost": 4.508918134677483
+        },
+        {
+          "salvage_value": 1.2805182076731019,
+          "sell_price": 11.650076702692015,
+          "unit_cost": 7.113990042628344
+        },
+        {
+          "salvage_value": 0.9851565762140583,
+          "sell_price": 12.288157443421866,
+          "unit_cost": 5.473092090078102
+        },
+        {
+          "salvage_value": 1.23284859432949,
+          "sell_price": 13.247608759249974,
+          "unit_cost": 6.849158857386056
+        },
+        {
+          "salvage_value": 1.0950109766086455,
+          "sell_price": 13.86862751386096,
+          "unit_cost": 6.083394314492476
+        },
+        {
+          "salvage_value": 1.6901961624154804,
+          "sell_price": 15.154067387513956,
+          "unit_cost": 9.389978680086003
+        },
+        {
+          "salvage_value": 1.2629412911924534,
+          "sell_price": 15.568105970580547,
+          "unit_cost": 7.016340506624741
+        }
+      ]
+    },
+    "semantic_targets_optional": null,
+    "split": "val",
+    "structured_covariates": {
+      "context": {
+        "region": "metro",
+        "season_week": 12
+      },
+      "skus": [
+        {
+          "base_demand": 24.480629374794205,
+          "category": "cat_1",
+          "lagged_sales_mean": 24.518116693635566,
+          "lagged_sales_std": 1.2240314687397102,
+          "margin": 4.107211970360373,
+          "price": 9.895304877523893,
+          "promo_flag": 0.0,
+          "region_bucket": "metro",
+          "season_week": 12.0,
+          "sku_id": "cat_1_sku_1",
+          "store_index": 0.9711819527955474,
+          "unit_cost": 5.78809290716352
+        },
+        {
+          "base_demand": 31.593797034992438,
+          "category": "cat_1",
+          "lagged_sales_mean": 30.658542046024383,
+          "lagged_sales_std": 1.579689851749622,
+          "margin": 6.054613111376058,
+          "price": 10.563531246053541,
+          "promo_flag": 1.0,
+          "region_bucket": "metro",
+          "season_week": 12.0,
+          "sku_id": "cat_1_sku_2",
+          "store_index": 0.9359805722283546,
+          "unit_cost": 4.508918134677483
+        },
+        {
+          "base_demand": 34.84050757963907,
+          "category": "cat_2",
+          "lagged_sales_mean": 33.45215459393223,
+          "lagged_sales_std": 2.4388355305747353,
+          "margin": 4.536086660063671,
+          "price": 11.650076702692015,
+          "promo_flag": 1.0,
+          "region_bucket": "metro",
+          "season_week": 12.0,
+          "sku_id": "cat_2_sku_1",
+          "store_index": 0.9492399300566173,
+          "unit_cost": 7.113990042628344
+        },
+        {
+          "base_demand": 39.67258354933979,
+          "category": "cat_2",
+          "lagged_sales_mean": 41.02424510526379,
+          "lagged_sales_std": 2.7770808484537857,
+          "margin": 6.815065353343765,
+          "price": 12.288157443421866,
+          "promo_flag": 0.0,
+          "region_bucket": "metro",
+          "season_week": 12.0,
+          "sku_id": "cat_2_sku_2",
+          "store_index": 0.9024780574215049,
+          "unit_cost": 5.473092090078102
+        },
+        {
+          "base_demand": 42.4949611132558,
+          "category": "cat_3",
+          "lagged_sales_mean": 41.207959285340706,
+          "lagged_sales_std": 3.8245465001930214,
+          "margin": 6.398449901863919,
+          "price": 13.247608759249974,
+          "promo_flag": 0.0,
+          "region_bucket": "metro",
+          "season_week": 12.0,
+          "sku_id": "cat_3_sku_1",
+          "store_index": 1.0459672793284251,
+          "unit_cost": 6.849158857386056
+        },
+        {
+          "base_demand": 46.53441360247181,
+          "category": "cat_3",
+          "lagged_sales_mean": 42.298911158214125,
+          "lagged_sales_std": 4.188097224222463,
+          "margin": 7.785233199368483,
+          "price": 13.86862751386096,
+          "promo_flag": 0.0,
+          "region_bucket": "metro",
+          "season_week": 12.0,
+          "sku_id": "cat_3_sku_2",
+          "store_index": 0.9076189335148522,
+          "unit_cost": 6.083394314492476
+        },
+        {
+          "base_demand": 49.05687610484623,
+          "category": "cat_4",
+          "lagged_sales_mean": 47.091752275746025,
+          "lagged_sales_std": 5.396256371533085,
+          "margin": 5.764088707427954,
+          "price": 15.154067387513956,
+          "promo_flag": 0.0,
+          "region_bucket": "metro",
+          "season_week": 12.0,
+          "sku_id": "cat_4_sku_1",
+          "store_index": 0.9305348682445453,
+          "unit_cost": 9.389978680086003
+        },
+        {
+          "base_demand": 55.73120854233087,
+          "category": "cat_4",
+          "lagged_sales_mean": 55.08096277879761,
+          "lagged_sales_std": 6.130432939656395,
+          "margin": 8.551765463955807,
+          "price": 15.568105970580547,
+          "promo_flag": 1.0,
+          "region_bucket": "metro",
+          "season_week": 12.0,
+          "sku_id": "cat_4_sku_2",
+          "store_index": 1.0559522367463454,
+          "unit_cost": 7.016340506624741
+        }
+      ]
+    },
+    "text_docs": [
+      {
+        "doc_id": "demandshift_inventory_v2-val-0000-doc-0",
+        "doc_type": "level",
+        "text": "Trading level note One manager joined the call from a noisy loading area. snack shelf hovered just over its expected corridor. Receipts offered little reason to revise the neutral case. The marker for drinks aisle proved moderately optimistic. A meaningful shortfall remained in care range after rounding. Calendar celebrations helped explain the unusual take. home-goods section sat on the firmer side of the basket. The dashboard screenshot omitted the navigation panel. A single estimate represented the channels reasonably well. There was no durable direction inside the period. The reporting cutoff moved by an hour for a software update."
+      },
+      {
+        "doc_id": "demandshift_inventory_v2-val-0000-doc-1",
+        "doc_type": "risk",
+        "text": "Dispersion and supply brief The outer marks sat an exceptional distance apart. Almost every expected load arrived without intervention. A routine audit is scheduled after the current reporting cycle."
+      }
+    ],
+    "uncertainty_targets": {
+      "sku_targets": []
+    }
+  },
+  "predictor": {
+    "cache_mode": "off",
+    "max_retries": 0,
+    "model": "qwen2.5:3b",
+    "num_predict": 512,
+    "predictor_id": "direct_demandshift_inventory__local_schema_prediction_only",
+    "prompt_version": "v1",
+    "provider": "ollama",
+    "run_context": {
+      "config_sha256": "b93f77943ee82e045dd5a15c0d880e2a47b6a0734027ce40561b6d78e70c3ef4",
+      "dataset_id": "demandshift_inventory_v2",
+      "origin_or_seed": "seed_7",
+      "registry_task": "demandshift_inventory",
+      "run_id": "local-qwen-schema-20260919-03",
+      "source_manifest_sha256": null,
+      "task_id": "demandshift_inventory"
+    },
+    "schema_version": "demandshift_inventory_direct_v1",
+    "seed": 7,
+    "task": "demandshift_inventory",
+    "temperature": 0.0,
+    "timeout_seconds": 300.0,
+    "transport": "hosted"
+  }
+}

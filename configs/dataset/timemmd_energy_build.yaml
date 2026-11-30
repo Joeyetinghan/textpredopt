@@ -1,0 +1,34 @@
+{
+  "provider": "timemmd_energy",
+  "dataset_id": "timemmd_energy",
+  "prices_path": "${TEXTPREDOPT_DATA}/timemmd/numerical/Energy/Energy.csv",
+  "report_path": "${TEXTPREDOPT_DATA}/timemmd/textual/Energy/Energy_report.csv",
+  "search_path": "${TEXTPREDOPT_DATA}/timemmd/textual/Energy/Energy_search.csv",
+  "split_sizes": {
+    "train": 900,
+    "val": 150,
+    "test_id": 150,
+    "test_ood_style": 150,
+    "test_ood_regime": 200
+  },
+  "split_semantics": {
+    "train": "train",
+    "val": "validation",
+    "test_id": "test_id",
+    "test_ood_style": "test_future",
+    "test_ood_regime": "test_future"
+  },
+  "selection_strategy": "configured",
+  "label_type": "weekly_price_rise_above_holding_cost",
+  "label_observation_date": "2024-04-29",
+  "lookback_weeks": 4,
+  "max_lookahead_days": 7,
+  "holding_cost_rate": 0.005,
+  "consumption_units": 1000.0,
+  "residual_loss_fraction": 0.05,
+  "storage_budget_fraction": 0.3,
+  "text_provenance": "as_of_declared_window",
+  "min_anchor_date": null,
+  "max_anchor_date": null,
+  "max_instances": null
+}

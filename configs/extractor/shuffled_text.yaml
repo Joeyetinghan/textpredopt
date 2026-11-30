@@ -1,0 +1,13 @@
+{
+  "extractor": "shuffled_text",
+  "extractor_id": "shuffled_tfidf",
+  "schema_version": "demandshift_inventory_v1",
+  "seed": 0,
+  "wrapped_extractor": {
+    "extractor": "tfidf",
+    "extractor_id": "tfidf_unshuffled_internal",
+    "schema_version": "demandshift_inventory_v1",
+    "max_features": 5000,
+    "ngram_range": [1, 2]
+  }
+}

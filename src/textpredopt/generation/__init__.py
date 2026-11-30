@@ -1,0 +1,1 @@
+"""Synthetic latent-world generation."""

@@ -1,0 +1,269 @@
+{
+  "cveChanges": [
+    {
+      "change": {
+        "cveId": "CVE-0000-20240001",
+        "eventName": "New CVE Received",
+        "cveChangeId": "CVE-0000-20240001-2024-01-03T10:00:00.000",
+        "sourceIdentifier": "cna@example.test",
+        "created": "2024-01-03T10:00:00.000",
+        "details": [
+          {
+            "action": "Added",
+            "type": "Description",
+            "newValue": "Acme Gateway contains an authentication bypass that allows a remote attacker to run arbitrary commands."
+          },
+          {
+            "action": "Added",
+            "type": "CWE",
+            "newValue": "Acme CWE-287"
+          },
+          {
+            "action": "Added",
+            "type": "CVSS V3.1",
+            "newValue": "Acme AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          },
+          {
+            "action": "Added",
+            "type": "Reference",
+            "newValue": "Acme https://acme.example/advisory/1 [No types assigned]"
+          }
+        ]
+      }
+    },
+    {
+      "change": {
+        "cveId": "CVE-0000-20240001",
+        "eventName": "CVE Modified",
+        "cveChangeId": "CVE-0000-20240001-2024-03-20T14:00:00.000",
+        "sourceIdentifier": "nvd@example.test",
+        "created": "2024-03-20T14:00:00.000",
+        "details": [
+          {
+            "action": "Changed",
+            "type": "Description",
+            "oldValue": "Acme Gateway contains an authentication bypass that allows a remote attacker to run arbitrary commands.",
+            "newValue": "Acme Gateway contains an authentication bypass that allows a remote attacker to run arbitrary commands. This vulnerability is known to be exploited in the wild."
+          }
+        ]
+      }
+    },
+    {
+      "change": {
+        "cveId": "CVE-0000-20240002",
+        "eventName": "New CVE Received",
+        "cveChangeId": "CVE-0000-20240002-2024-01-04T11:30:00.000",
+        "sourceIdentifier": "cna@example.test",
+        "created": "2024-01-04T11:30:00.000",
+        "details": [
+          {
+            "action": "Added",
+            "type": "Description",
+            "newValue": "Borealis Print Server writes past the end of a heap buffer when parsing a job ticket."
+          }
+        ]
+      }
+    },
+    {
+      "change": {
+        "cveId": "CVE-0000-20240002",
+        "eventName": "Initial Analysis",
+        "cveChangeId": "CVE-0000-20240002-2024-02-19T18:22:10.000",
+        "sourceIdentifier": "nvd@example.test",
+        "created": "2024-02-19T18:22:10.000",
+        "details": [
+          {
+            "action": "Added",
+            "type": "CVSS V3.1",
+            "newValue": "NIST AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          },
+          {
+            "action": "Added",
+            "type": "CWE",
+            "newValue": "NIST CWE-787"
+          }
+        ]
+      }
+    },
+    {
+      "change": {
+        "cveId": "CVE-0000-20240003",
+        "eventName": "New CVE Received",
+        "cveChangeId": "CVE-0000-20240003-2024-01-05T09:15:00.000",
+        "sourceIdentifier": "cna@example.test",
+        "created": "2024-01-05T09:15:00.000",
+        "details": [
+          {
+            "action": "Added",
+            "type": "Description",
+            "newValue": "Cygnus Reporting allows a low-privileged user to read another tenant's export."
+          },
+          {
+            "action": "Added",
+            "type": "CWE",
+            "newValue": "Cygnus CWE-200"
+          },
+          {
+            "action": "Added",
+            "type": "CVSS V3.1",
+            "newValue": "Cygnus AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:L/A:L"
+          }
+        ]
+      }
+    },
+    {
+      "change": {
+        "cveId": "CVE-0000-20240004",
+        "eventName": "New CVE Received",
+        "cveChangeId": "CVE-0000-20240004-2024-01-08T08:00:00.000",
+        "sourceIdentifier": "cna@example.test",
+        "created": "2024-01-08T08:00:00.000",
+        "details": [
+          {
+            "action": "Added",
+            "type": "Description",
+            "newValue": "Draco CMS accepts a forged request from an authenticated editor session."
+          },
+          {
+            "action": "Added",
+            "type": "CWE",
+            "newValue": "Draco CWE-79"
+          },
+          {
+            "action": "Added",
+            "type": "CVSS V3.1",
+            "newValue": "Draco AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:L/A:L"
+          }
+        ]
+      }
+    },
+    {
+      "change": {
+        "cveId": "CVE-0000-20240004",
+        "eventName": "CVE Modified",
+        "cveChangeId": "CVE-0000-20240004-2024-04-02T10:00:00.000",
+        "sourceIdentifier": "nvd@example.test",
+        "created": "2024-04-02T10:00:00.000",
+        "details": [
+          {
+            "action": "Changed",
+            "type": "CWE",
+            "oldValue": "Draco CWE-79",
+            "newValue": "NIST CWE-352"
+          }
+        ]
+      }
+    },
+    {
+      "change": {
+        "cveId": "CVE-0000-20240006",
+        "eventName": "New CVE Received",
+        "cveChangeId": "CVE-0000-20240006-2024-01-10T12:45:00.000",
+        "sourceIdentifier": "cna@example.test",
+        "created": "2024-01-10T12:45:00.000",
+        "details": [
+          {
+            "action": "Added",
+            "type": "Description",
+            "newValue": "Fornax Archive Tool follows a symbolic link when extracting an archive entry."
+          },
+          {
+            "action": "Added",
+            "type": "CVSS V2",
+            "newValue": "Fornax (AV:N/AC:L/Au:N/C:P/I:P/A:P)"
+          },
+          {
+            "action": "Added",
+            "type": "CWE",
+            "newValue": "Fornax CWE-59"
+          }
+        ]
+      }
+    },
+    {
+      "change": {
+        "cveId": "CVE-0000-20240006",
+        "eventName": "CVE Modified",
+        "cveChangeId": "CVE-0000-20240006-2024-05-06T10:00:00.000",
+        "sourceIdentifier": "nvd@example.test",
+        "created": "2024-05-06T10:00:00.000",
+        "details": [
+          {
+            "action": "Added",
+            "type": "CVSS V3.1",
+            "newValue": "NIST AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+          }
+        ]
+      }
+    },
+    {
+      "change": {
+        "cveId": "CVE-0000-20240007",
+        "eventName": "New CVE Received",
+        "cveChangeId": "CVE-0000-20240007-2024-01-11T07:20:00.000",
+        "sourceIdentifier": "cna@example.test",
+        "created": "2024-01-11T07:20:00.000",
+        "details": [
+          {
+            "action": "Added",
+            "type": "Description",
+            "newValue": "Gemini Sync Agent mishandles a malformed manifest and terminates."
+          },
+          {
+            "action": "Added",
+            "type": "CWE",
+            "newValue": "NIST NVD-CWE-noinfo"
+          },
+          {
+            "action": "Added",
+            "type": "CVSS V3.1",
+            "newValue": "Gemini AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          }
+        ]
+      }
+    },
+    {
+      "change": {
+        "cveId": "CVE-0000-20240007",
+        "eventName": "CVE Modified",
+        "cveChangeId": "CVE-0000-20240007-2024-06-01T10:00:00.000",
+        "sourceIdentifier": "nvd@example.test",
+        "created": "2024-06-01T10:00:00.000",
+        "details": [
+          {
+            "action": "Changed",
+            "type": "CWE",
+            "oldValue": "NIST NVD-CWE-noinfo",
+            "newValue": "NIST CWE-20"
+          }
+        ]
+      }
+    },
+    {
+      "change": {
+        "cveId": "CVE-0000-20240008",
+        "eventName": "New CVE Received",
+        "cveChangeId": "CVE-0000-20240008-2024-01-12T16:05:00.000",
+        "sourceIdentifier": "cna@example.test",
+        "created": "2024-01-12T16:05:00.000",
+        "details": [
+          {
+            "action": "Added",
+            "type": "Description",
+            "newValue": "Helios Mail Relay contains a deserialization flaw that is being actively exploited in attacks against public mail servers."
+          },
+          {
+            "action": "Added",
+            "type": "CWE",
+            "newValue": "Helios CWE-502"
+          },
+          {
+            "action": "Added",
+            "type": "CVSS V3.1",
+            "newValue": "Helios AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        ]
+      }
+    }
+  ]
+}

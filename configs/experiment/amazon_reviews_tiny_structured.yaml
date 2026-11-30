@@ -1,0 +1,10 @@
+{
+  "name": "amazon_reviews_tiny_structured",
+  "dataset": "../dataset/amazon_reviews_replenishment_tiny.yaml",
+  "extractor": "../extractor/structured_only.yaml",
+  "predictor": "../predictor/quantile_torch.yaml",
+  "optimizer": "../optimizer/newsvendor_saa.yaml",
+  "artifact_dir": "artifacts/amazon_reviews_tiny",
+  "evaluation_splits": ["test_id", "test_ood_style", "test_ood_regime"],
+  "seed": 13
+}

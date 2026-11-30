@@ -1,0 +1,17 @@
+{
+  "name": "stocknet_portfolio_rolling_multiseed",
+  "dataset": "../dataset/stocknet_portfolio_rolling.yaml",
+  "extractor": "../extractor/structured_only.yaml",
+  "extractors": [
+    "../extractor/structured_only.yaml",
+    "../extractor/stocknet_llm_json_ollama_qwen25_3b.yaml",
+    "../extractor/shuffled_stocknet_llm_json_ollama_qwen25_3b.yaml",
+    "../extractor/entity_date_probe_stocknet_llm_json_ollama_qwen25_3b.yaml"
+  ],
+  "predictor": "../predictor/quantile_signed.yaml",
+  "optimizer": "../optimizer/stocknet_mean_variance.yaml",
+  "artifact_dir": "artifacts/stocknet_portfolio_continuous",
+  "evaluation_splits": ["test_id"],
+  "seed": 13,
+  "refit_on_train_val": false
+}
