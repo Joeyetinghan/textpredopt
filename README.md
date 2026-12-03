@@ -2,6 +2,8 @@
 
 <p align="center"><b>A testbed for predict-then-optimize with text</b></p>
 
+<p align="center">Paper: <a href="https://arxiv.org/abs/2612.02419">arXiv:2612.02419</a></p>
+
 <p align="center">
   <a href="https://github.com/Joeyetinghan/textpredopt/actions/workflows/conformance.yml"><img alt="Tests" src="https://github.com/Joeyetinghan/textpredopt/actions/workflows/conformance.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square"></a>
@@ -109,6 +111,9 @@ The other tasks use the same calls once their inputs are staged. The [data guide
   title = {{TextPredOpt}: A Testbed for {LLM} Predict-then-Optimize with Textual Information},
   year = {2026},
   month = nov,
+  eprint = {2612.02419},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2612.02419},
   note = {Preprint}
 }
 ```
